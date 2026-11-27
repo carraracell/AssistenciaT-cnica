@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrara Cell - Assistência Técnica, Acessórios & Impressão 3D</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+        }
+        /* Barra de rolagem estilizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #18181b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-orange-500 selection:text-zinc-950">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+        <!-- Faixa Superior Leva e Traz -->
+        <div class="bg-gradient-to-r from-orange-600/20 via-zinc-900 to-lime-500/20 border-b border-orange-500/30 py-2 px-4 text-xs">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+                <button onclick="openDirectWhatsApp('Olá Carrara Cell! Preciso de assistência e gostaria que buscassem meu equipamento.')" class="flex items-center gap-2 text-left hover:opacity-90 transition group">
+                    <span class="bg-orange-500 text-zinc-950 font-extrabold px-2 py-0.5 rounded-md text-[10px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+                        <i data-lucide="truck" class="w-3 h-3"></i> Leva e Traz
+                    </span>
+                    <span class="text-zinc-100 font-semibold group-hover:text-orange-400 transition-colors">
+                        Precisou de assistência? Nos chame que <span class="text-lime-400 underline">buscamos e entregamos</span> seus equipamentos!
+                    </span>
+                </button>
+                <div class="flex items-center gap-4 text-zinc-300 shrink-0">
+                    <div class="hidden md:flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500 shrink-0"></i>
+                        <span>Rua Sebastião Marcos Luiz, 1251</span>
+                    </div>
+                    <button onclick="openDirectWhatsApp('Olá Carrara Cell! Vim pelo site.')" class="flex items-center gap-1 text-lime-400 hover:underline font-bold">
+                        <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                        <span>(41) 99710-1825</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-11 h-11 rounded-xl overflow-hidden shadow-lg shadow-orange-500/25 border border-orange-500/40 group-hover:scale-105 transition-transform shrink-0 bg-[#f07d26] flex items-center justify-center">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Carrara Cell">
+                            <!-- Fundo Laranja -->
+                            <rect width="120" height="120" fill="#f07d26"/>
+                            <!-- Contorno do Smartphone com Notch em Verde-Lima -->
+                            <rect x="33" y="13" width="54" height="94" rx="11" fill="none" stroke="#a3c948" stroke-width="5"/>
+                            <path d="M48 13 H72 L70 19 Q69 21 67 21 H53 Q51 21 50 19 Z" fill="#a3c948"/>
+                            <!-- Mascote Android Espiando por Trás (Rotacionado) -->
+                            <g transform="translate(53, 60) rotate(-32)">
+                                <!-- Antenas -->
+                                <line x1="-5" y1="-10" x2="-8" y2="-16" stroke="#a3c948" stroke-width="1.8" stroke-linecap="round"/>
+                                <line x1="5" y1="-10" x2="8" y2="-16" stroke="#a3c948" stroke-width="1.8" stroke-linecap="round"/>
+                                <!-- Cabeça -->
+                                <path d="M-11 -2 A11 11 0 0 1 11 -2 Z" fill="#a3c948"/>
+                                <!-- Olhos -->
+                                <circle cx="-4.5" cy="-6.5" r="1.2" fill="#f07d26"/>
+                                <circle cx="4.5" cy="-6.5" r="1.2" fill="#f07d26"/>
+                                <!-- Corpo e Braços -->
+                                <rect x="-11" y="0" width="22" height="15" rx="2" fill="#a3c948"/>
+                                <rect x="-16.5" y="0" width="4" height="12" rx="2" fill="#a3c948"/>
+                                <rect x="12.5" y="0" width="4" height="12" rx="2" fill="#a3c948"/>
+                            </g>
+                            <!-- Maçã Branca em Destaque -->
+                            <g transform="translate(65, 67)">
+                                <!-- Folha -->
+                                <path d="M0 -13 C0 -17 4 -20 8 -20 C8 -16 5 -13 0 -13 Z" fill="#ffffff"/>
+                                <!-- Corpo da Maçã com Mordida -->
+                                <path d="M-1 -11 C-4 -11 -7 -13 -10 -13 C-15 -13 -19 -9 -19 -2 C-19 5 -14 14 -9 14 C-7 14 -5 13 -2 13 C1 13 3 14 5 14 C9 14 12 9 14 5 C10 3 9 -3 13 -6 C11 -10 7 -12 4 -12 C2 -12 0 -11 -1 -11 Z" fill="#ffffff"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight text-white">Carrara<span class="text-orange-500">Cell</span></span>
+                        <p class="text-[10px] text-lime-400 font-medium -mt-1">Assistência • Loja • 3D</p>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400">
+                    <a href="#assistencia" class="hover:text-orange-400 transition-colors">Assistência</a>
+                    <a href="#catalogo" onclick="filterCategory('celulares')" class="hover:text-orange-400 transition-colors">Celulares</a>
+                    <a href="#catalogo" onclick="filterCategory('consoles')" class="hover:text-orange-400 transition-colors">Games & Consoles</a>
+                    <a href="#catalogo" onclick="filterCategory('informatica')" class="hover:text-orange-400 transition-colors">Informática</a>
+                    <a href="#catalogo" onclick="filterCategory('acessorios')" class="hover:text-orange-400 transition-colors">Acessórios</a>
+                    <a href="#impressao3d" class="hover:text-lime-400 transition-colors flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span> Impressão 3D
+                    </a>
+                </nav>
+
+                <!-- Botões Direita -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Indicador de Sincronização em Tempo Real -->
+                    <span id="cloud-status" title="Sincronização em Tempo Real" class="hidden xl:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="cloud-dot"></span>
+                        <span id="cloud-text">Sincronizando...</span>
+                    </span>
+
+                    <!-- Botão Gerenciar Loja (Visível APENAS quando o Proprietário estiver logado) -->
+                    <button id="btn-admin-panel" onclick="toggleAdminModal()" title="Painel do Proprietário: Preços e Fotos" class="hidden bg-orange-500/15 hover:bg-orange-500 border border-orange-500/40 p-2.5 rounded-xl text-orange-400 hover:text-zinc-950 transition-all flex items-center gap-2 font-bold">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                        <span class="hidden lg:inline text-sm">Painel Loja</span>
+                    </button>
+
+                    <!-- Botão Login / Perfil do Usuário -->
+                    <button id="btn-user-auth" onclick="openAuthModal()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 p-2.5 rounded-xl text-zinc-200 hover:text-orange-400 transition-all flex items-center gap-2">
+                        <i data-lucide="user" class="w-5 h-5 text-orange-500"></i>
+                        <span id="user-display-name" class="hidden sm:inline text-sm font-medium">Entrar</span>
+                    </button>
+
+                    <button onclick="toggleCart()" class="relative bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 p-2.5 rounded-xl text-zinc-200 transition-all flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-lime-400"></i>
+                        <span class="hidden sm:inline text-sm font-medium">Meu Pedido</span>
+                        <span id="cart-badge" class="bg-orange-500 text-zinc-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-zinc-800/80 bg-gradient-to-b from-zinc-900 via-zinc-950 to-zinc-950 py-12 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-semibold">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 text-lime-400"></i>
+                        <span>Carrara Cell • Diagnóstico Rápido e Peças com Garantia</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                        Sua Assistência Técnica, Loja Tech e <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-lime-400">Estúdio 3D</span>
+                    </h1>
+
+                    <!-- Selo de Avaliação Google (5.0 Estrelas - 65 avaliações) + Instagram Oficial -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJW5EwRcfl3JQR5q5vBjhitL0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-zinc-900/95 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-400/50 shadow-lg transition-all group">
+                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.685h6.445c-.28 1.495-1.125 2.765-2.395 3.615v3.005h3.875c2.265-2.085 3.565-5.16 3.565-8.83z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-3.005c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.1C3.255 21.31 7.31 24 12 24z"/>
+                                    <path fill="#FBBC05" d="M5.285 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29v-3.1H1.28C.465 8.23 0 10.06 0 12s.465 3.77 1.28 5.39l4.005-3.1z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.1c.945-2.835 3.59-4.96 6.715-4.96z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-extrabold text-sm text-white">5,0</span>
+                                    <div class="flex items-center text-amber-400" aria-label="5 de 5 estrelas">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                    </div>
+                                    <span class="text-xs text-zinc-400 font-medium">(65 avaliações)</span>
+                                </div>
+                                <p class="text-[11px] text-zinc-400 group-hover:text-lime-400 transition-colors flex items-center gap-1">
+                                    <span>Nota máxima no Google • Ver avaliações</span>
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </p>
+                            </div>
+                        </a>
+
+                        <!-- Card Instagram Oficial -->
+                        <a href="https://www.instagram.com/carrara.cell?cnvx=MXI2cHY4YXdlMmpneg==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-zinc-900/95 hover:bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 shadow-lg transition-all group">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center shrink-0 shadow text-white">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-extrabold text-sm text-white group-hover:text-pink-400 transition-colors">@carrara.cell</p>
+                                <p class="text-[11px] text-zinc-400 group-hover:text-zinc-200 transition-colors flex items-center gap-1">
+                                    <span>Seguir no Instagram</span>
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0">
+                        Conserto de smartphones, notebooks e consoles, acessórios premium, hardware para PC, aparelhos seminovos e projetos sob medida em impressão 3D.
+                    </p>
+
+                    <!-- Card de Destaque Coleta e Entrega -->
+                    <div class="bg-zinc-900/90 border border-lime-400/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-2xl mx-auto lg:mx-0">
+                        <div class="flex items-center gap-3 text-left">
+                            <div class="p-2.5 rounded-xl bg-lime-400/15 text-lime-400 shrink-0">
+                                <i data-lucide="truck" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Serviço Leva e Traz</p>
+                                <p class="text-xs text-zinc-400">Precisou de assistência? Nos chame que buscamos e entregamos seus equipamentos!</p>
+                            </div>
+                        </div>
+                        <button onclick="openDirectWhatsApp('Olá Carrara Cell! Preciso de assistência e gostaria de agendar a coleta do meu equipamento.')" class="w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-zinc-950 font-extrabold text-xs transition">
+                            Agendar Coleta
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#assistencia" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-lime-500/20 transition-all">
+                            <i data-lucide="wrench" class="w-4 h-4"></i>
+                            Pedir Orçamento no WhatsApp
+                        </a>
+                        <a href="#catalogo" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-orange-500/40 text-orange-400 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="grid" class="w-4 h-4"></i>
+                            Explorar Catálogo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Rápido Assistência Técnica -->
+                <div id="assistencia" class="lg:col-span-5">
+                    <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 shadow-2xl">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="p-2.5 rounded-xl bg-orange-500/15 text-orange-500">
+                                <i data-lucide="smartphone-charging" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-lg text-white">Orçamento Rápido</h2>
+                                <p class="text-xs text-zinc-400">Envie os dados direto para nosso WhatsApp</p>
+                            </div>
+                        </div>
+
+                        <form id="repair-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Tipo de Aparelho</label>
+                                <select id="repair-device-type" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500">
+                                    <option value="Celular / Smartphone">📱 Celular / Smartphone</option>
+                                    <option value="Computador / PC Gamer">🖥️ Computador / PC Gamer</option>
+                                    <option value="Notebook">💻 Notebook</option>
+                                    <option value="Video Game / Console">🎮 Video Game / Console</option>
+                                    <option value="Outro Dispositivo">🔌 Outro Dispositivo</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Marca e Modelo</label>
+                                <input type="text" id="repair-model" placeholder="Ex: iPhone 13, PS5, Notebook Dell..." required class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">Qual o defeito ou serviço?</label>
+                                <div class="flex flex-wrap gap-1.5 mb-2">
+                                    <button type="button" onclick="addQuickIssue('Tela quebrada')" class="text-xs bg-zinc-800 hover:bg-orange-500/20 hover:text-orange-400 text-zinc-300 px-2.5 py-1 rounded-lg transition">Tela quebrada</button>
+                                    <button type="button" onclick="addQuickIssue('Troca de bateria')" class="text-xs bg-zinc-800 hover:bg-orange-500/20 hover:text-orange-400 text-zinc-300 px-2.5 py-1 rounded-lg transition">Bateria</button>
+                                    <button type="button" onclick="addQuickIssue('Não liga / Molhou')" class="text-xs bg-zinc-800 hover:bg-orange-500/20 hover:text-orange-400 text-zinc-300 px-2.5 py-1 rounded-lg transition">Não liga</button>
+                                    <button type="button" onclick="addQuickIssue('Limpeza e Pasta Térmica')" class="text-xs bg-zinc-800 hover:bg-orange-500/20 hover:text-orange-400 text-zinc-300 px-2.5 py-1 rounded-lg transition">Limpeza/Formatação</button>
+                                </div>
+                                <textarea id="repair-issue" rows="2" placeholder="Descreva o que aconteceu..." required class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500"></textarea>
+                            </div>
+
+                            <button type="button" onclick="sendRepairWhatsApp()" class="w-full py-3.5 px-4 rounded-xl bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-lime-500/20">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                Chamar no WhatsApp Agora
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Principal de Catálogo -->
+    <section id="catalogo" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Loja & Produtos Disponíveis</h2>
+                <p class="text-zinc-400 text-sm mt-1">Selecione os itens para adicionar ao pedido ou consulte direto pelo WhatsApp.</p>
+            </div>
+
+            <!-- Barra de Busca -->
+            <div class="relative w-full md:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" onkeyup="renderProducts()" placeholder="Buscar produto, peça, modelo..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500">
+            </div>
+        </div>
+
+        <!-- Filtros de Categoria (Scroll horizontal no mobile) -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+            <button onclick="filterCategory('todos')" data-cat="todos" class="cat-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-orange-500 text-zinc-950 transition-all">
+                Todos os Itens
+            </button>
+            <button onclick="filterCategory('celulares')" data-cat="celulares" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
+                <i data-lucide="smartphone" class="w-4 h-4 text-orange-400"></i> Celulares Novos e Seminovos
+            </button>
+            <button onclick="filterCategory('consoles')" data-cat="consoles" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
+                <i data-lucide="gamepad-2" class="w-4 h-4 text-lime-400"></i> Games e Consoles
+            </button>
+            <button onclick="filterCategory('acessorios')" data-cat="acessorios" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
+                <i data-lucide="headphones" class="w-4 h-4 text-orange-400"></i> Acessórios Celular
+            </button>
+            <button onclick="filterCategory('informatica')" data-cat="informatica" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
+                <i data-lucide="cpu" class="w-4 h-4 text-lime-400"></i> Informática & Peças
+            </button>
+            <button onclick="filterCategory('3d')" data-cat="3d" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
+                <i data-lucide="box" class="w-4 h-4 text-lime-400"></i> Peças Impressão 3D
+            </button>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Renderizado via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Sessão Exclusiva de Impressão 3D -->
+    <section id="impressao3d" class="py-14 bg-zinc-900/50 border-t border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400/15 border border-lime-400/30 text-lime-400 text-xs font-semibold">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span>Prototipagem & Peças Sob Medida</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white">Serviço de Impressão 3D Personalizada</h2>
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                        Precisa de uma peça de reposição que não existe mais no mercado, suportes para seu setup, action figures, brindes ou protótipos? Nós imprimimos em alta precisão com diversos materiais e cores.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-xl">
+                            <p class="font-bold text-orange-400 text-sm">PLA Premium</p>
+                            <p class="text-xs text-zinc-400 mt-1">Ideal para decoração, suportes, bonecos e peças visuais.</p>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-xl">
+                            <p class="font-bold text-lime-400 text-sm">PETG / ABS</p>
+                            <p class="text-xs text-zinc-400 mt-1">Alta resistência mecânica e térmica para engrenagens e peças técnicas.</p>
+                        </div>
+                        <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-xl">
+                            <p class="font-bold text-orange-400 text-sm">Sob Encomenda</p>
+                            <p class="text-xs text-zinc-400 mt-1">Envie seu arquivo STL ou ideia e fazemos a cotação rápida.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Encomenda 3D -->
+                <div class="lg:col-span-6">
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <h3 class="text-xl font-bold text-white mb-1">Encomendar Impressão 3D</h3>
+                        <p class="text-xs text-zinc-400 mb-5">Preencha os detalhes abaixo e envie para nosso WhatsApp para calcularmos o valor.</p>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Material Desejado</label>
+                                    <select id="print3d-material" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500">
+                                        <option value="PLA (Uso geral / Decorativo)">PLA (Uso geral / Decorativo)</option>
+                                        <option value="PETG (Resistente / Funcional)">PETG (Resistente / Funcional)</option>
+                                        <option value="ABS (Alta temperatura / Mecânico)">ABS (Alta temperatura / Mecânico)</option>
+                                        <option value="TPU (Flexível / Borracha)">TPU (Flexível / Borracha)</option>
+                                        <option value="Não sei, preciso de ajuda">Não sei, preciso de ajuda</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Cor Preferida</label>
+                                    <input type="text" id="print3d-color" placeholder="Ex: Preto, Branco, Laranja, Verde..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-400 mb-1.5">O que você deseja imprimir? (ou link do Thingiverse/Printables)</label>
+                                <textarea id="print3d-desc" rows="3" placeholder="Ex: Suporte de parede para controle de PS5, engrenagem de 5cm, ou tenho o arquivo STL..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500"></textarea>
+                            </div>
+
+                            <button type="button" onclick="send3DWhatsApp()" class="w-full py-3.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-zinc-950 font-extrabold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-orange-500/20">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Solicitar Cotação 3D no WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-zinc-950 py-10 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left space-y-1">
+                <p class="font-extrabold text-lg text-white">Carrara<span class="text-orange-500">Cell</span></p>
+                <p class="text-xs text-zinc-400 flex items-center justify-center sm:justify-start gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500"></i>
+                    Rua Sebastião Marcos Luiz, 1251
+                </p>
+                <p class="text-xs text-zinc-500">Assistência Técnica Especializada, Acessórios, Informática & Impressão 3D</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Sebastiao+Marcos+Luiz+1251" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-orange-400 text-xs font-semibold flex items-center gap-2 transition">
+                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                    Ver no Mapa
+                </a>
+                <button onclick="openDirectWhatsApp('Olá Carrara Cell! Vim pelo site e gostaria de falar com um atendente.')" class="px-5 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-500 text-zinc-950 text-xs font-extrabold flex items-center gap-2 transition shadow-lg shadow-lime-500/20">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    WhatsApp (41) 99710-1825
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer Lateral do Carrinho / Lista de Orçamento -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-zinc-950 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-lime-400"></i>
+                <h3 class="font-bold text-lg text-white">Seu Pedido / Orçamento</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Itens do carrinho renderizados via JS -->
+        </div>
+
+        <div class="p-5 border-t border-zinc-800 bg-zinc-900/50 space-y-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-zinc-400">Total Estimado:</span>
+                <span id="cart-total" class="text-xl font-extrabold text-lime-400">R$ 0,00</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 px-4 rounded-xl bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-lime-500/20 transition-all">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                Finalizar Pedido no WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-zinc-900 border border-orange-500/50 text-white px-4 py-2.5 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-lime-400"></i>
+        <span id="toast-msg">Item adicionado!</span>
+    </div>
+
+    <!-- Botão Flutuante WhatsApp (Mobile & Desktop) -->
+    <button onclick="openDirectWhatsApp('Olá Carrara Cell! Gostaria de atendimento.')" title="Chamar Carrara Cell no WhatsApp" class="fixed bottom-5 right-5 z-40 bg-lime-400 hover:bg-lime-500 text-zinc-950 p-4 rounded-full shadow-2xl shadow-lime-500/30 transition-transform hover:scale-110 flex items-center gap-2 font-extrabold">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="hidden sm:inline pr-1">WhatsApp</span>
+    </button>
+
+    <!-- Modal de Login / Cadastro Individual (Clientes & Proprietário) -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
+                <div class="flex items-center gap-2">
+                    <div class="bg-orange-500/15 p-2 rounded-lg text-orange-500">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <h3 id="auth-modal-title" class="font-bold text-lg text-white">Acesso Individual • Carrara Cell</h3>
+                </div>
+                <button onclick="closeAuthModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Área Logada -->
+            <div id="auth-logged-view" class="p-6 space-y-5 hidden">
+                <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-xl flex items-center gap-4">
+                    <div id="profile-avatar" class="w-12 h-12 rounded-full bg-orange-500 text-zinc-950 font-extrabold flex items-center justify-center text-lg">
+                        C
+                    </div>
+                    <div>
+                        <span id="profile-role-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-lime-400/20 text-lime-400">Cliente</span>
+                        <h4 id="profile-name" class="font-bold text-white text-base mt-1">Nome do Usuário</h4>
+                        <p id="profile-contact" class="text-xs text-zinc-400">contato@email.com</p>
+                    </div>
+                </div>
+                <p class="text-xs text-zinc-400">Seus pedidos e orçamentos no WhatsApp serão identificados automaticamente com seu nome.</p>
+                <div class="flex gap-3">
+                    <button id="profile-open-admin" onclick="closeAuthModal(); toggleAdminModal();" class="hidden flex-1 bg-orange-500 hover:bg-orange-600 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">
+                        Gerenciar Loja
+                    </button>
+                    <button onclick="logoutUser()" class="flex-1 bg-zinc-800 hover:bg-red-500/20 hover:text-red-400 border border-zinc-700 text-zinc-300 font-bold py-3 rounded-xl text-sm transition">
+                        Sair da Conta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulários de Login / Cadastro -->
+            <div id="auth-forms-view" class="p-6 space-y-4">
+                <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800 text-xs font-bold">
+                    <button type="button" onclick="switchAuthTab('client-login')" id="tab-client-login" class="py-2 rounded-lg bg-orange-500 text-zinc-950 transition">Entrar Cliente</button>
+                    <button type="button" onclick="switchAuthTab('client-register')" id="tab-client-register" class="py-2 rounded-lg text-zinc-400 hover:text-white transition">Criar Conta</button>
+                    <button type="button" onclick="switchAuthTab('owner-login')" id="tab-owner-login" class="py-2 rounded-lg text-zinc-400 hover:text-lime-400 transition">Proprietário</button>
+                </div>
+
+                <!-- Aba 1: Login Cliente -->
+                <div id="form-client-login" class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Seu E-mail ou WhatsApp</label>
+                        <input type="text" id="login-client-id" placeholder="Ex: cliente@email.com ou (41) 99999-9999" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Sua Senha</label>
+                        <input type="password" id="login-client-pass" placeholder="••••••" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
+                    </div>
+                    <button onclick="loginClient()" class="w-full bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">
+                        Entrar na Minha Conta
+                    </button>
+                </div>
+
+                <!-- Aba 2: Cadastro Novo Cliente -->
+                <div id="form-client-register" class="space-y-3 hidden">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Seu Nome Completo</label>
+                        <input type="text" id="reg-client-name" placeholder="Ex: João Silva" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Seu WhatsApp ou E-mail (será seu login)</label>
+                        <input type="text" id="reg-client-id" placeholder="Ex: (41) 98888-7777" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Crie uma Senha</label>
+                        <input type="password" id="reg-client-pass" placeholder="Mínimo 4 caracteres" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
+                    </div>
+                    <button onclick="registerClient()" class="w-full bg-orange-500 hover:bg-orange-600 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">
+                        Cadastrar e Entrar
+                    </button>
+                </div>
+
+                <!-- Aba 3: Login Exclusivo do Proprietário -->
+                <div id="form-owner-login" class="space-y-3 hidden">
+                    <div class="bg-orange-500/10 border border-orange-500/30 p-3 rounded-xl text-xs text-orange-300">
+                        Área restrita ao proprietário da <strong>Carrara Cell</strong> para alterar preços, fotos e produtos em tempo real.
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Usuário do Proprietário</label>
+                        <input type="text" id="owner-user" placeholder="carrara" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-lime-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">Senha de Administrador</label>
+                        <input type="password" id="owner-pass" placeholder="••••••" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-lime-400 focus:outline-none">
+                    </div>
+                    <button onclick="loginOwner()" class="w-full bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">
+                        Acessar Painel do Proprietário
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Gerenciador de Fotos e Produtos (Painel Exclusivo do Proprietário) -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Cabeçalho Modal -->
+            <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-orange-500/15 p-2 rounded-lg text-orange-500">
+                        <i data-lucide="cloud" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-white">Painel do Proprietário • Banco em Tempo Real</h3>
+                        <p class="text-xs text-zinc-400">Tudo que você alterar aqui atualiza automaticamente para todos os clientes.</p>
+                    </div>
+                </div>
+                <button onclick="toggleAdminModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Conteúdo Modal -->
+            <div class="p-5 overflow-y-auto space-y-6">
+                <!-- Status da Nuvem e Resumo de Clientes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-zinc-950 border border-zinc-800 p-3.5 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="database" class="w-4 h-4 text-lime-400"></i>
+                            <span class="text-xs font-bold text-white">Banco: <span class="text-orange-400">carrara-cell</span></span>
+                        </div>
+                        <span id="admin-cloud-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Verificando...</span>
+                    </div>
+
+                    <div class="bg-zinc-950 border border-zinc-800 p-3.5 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4 text-orange-400"></i>
+                            <span class="text-xs font-bold text-white">Clientes Cadastrados:</span>
+                        </div>
+                        <span id="admin-clients-count" class="text-sm font-extrabold px-3 py-0.5 rounded-full bg-lime-400/20 text-lime-400">0</span>
+                    </div>
+                </div>
+
+                <!-- Abas do Painel do Proprietário -->
+                <div class="grid grid-cols-2 gap-2 bg-zinc-950 p-1 rounded-xl border border-zinc-800 text-xs font-bold">
+                    <button type="button" onclick="switchAdminSection('produtos')" id="admin-tab-produtos" class="py-2.5 rounded-lg bg-orange-500 text-zinc-950 transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="package" class="w-4 h-4"></i> Produtos & Preços
+                    </button>
+                    <button type="button" onclick="switchAdminSection('clientes')" id="admin-tab-clientes" class="py-2.5 rounded-lg text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="users" class="w-4 h-4"></i> Lista de Clientes (<span id="admin-tab-count">0</span>)
+                    </button>
+                </div>
+
+                <!-- Seção 1: Gerenciar Produtos -->
+                <div id="admin-section-produtos" class="space-y-6">
+                    <!-- Formulário Novo Produto -->
+                    <div class="bg-zinc-950 border border-zinc-800 p-4 rounded-xl space-y-4">
+                        <h4 class="font-bold text-sm text-orange-400 flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Adicionar Novo Produto com Foto Real
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Sessão / Categoria</label>
+                                <select id="admin-category" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                                    <option value="celulares">Celulares Novos e Seminovos</option>
+                                    <option value="consoles">Games e Consoles</option>
+                                    <option value="acessorios">Acessórios para Celular</option>
+                                    <option value="informatica">Informática & Peças PC</option>
+                                    <option value="3d">Impressão 3D</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Nome do Produto</label>
+                                <input type="text" id="admin-title" placeholder="Ex: iPhone 13 128GB Azul" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Valor (R$)</label>
+                                <input type="number" id="admin-price" step="0.01" placeholder="Ex: 2890.00" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Etiqueta (Opcional)</label>
+                                <input type="text" id="admin-badge" placeholder="Ex: Novo, Seminovo, Promoção" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1">Descrição</label>
+                            <input type="text" id="admin-desc" placeholder="Detalhes, garantia, capacidade..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-4 pt-1">
+                            <label class="w-full sm:w-auto cursor-pointer bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-zinc-200 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
+                                <i data-lucide="image-plus" class="w-4 h-4 text-lime-400"></i>
+                                <span id="admin-file-label">Escolher Foto da Galeria / Câmera</span>
+                                <input type="file" id="admin-photo-input" accept="image/*" onchange="previewAdminPhoto(event)" class="hidden">
+                            </label>
+                            <img id="admin-photo-preview" src="" class="hidden w-12 h-12 rounded-lg object-cover border border-orange-500">
+                            <button type="button" id="btn-save-product" onclick="addNewProductWithPhoto()" class="w-full sm:w-auto sm:ml-auto bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold px-5 py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                                Publicar na Vitrine
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista para trocar fotos e preços dos itens existentes -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-white">Editar Preço, Foto ou Excluir Itens</h4>
+                            <button onclick="resetDefaultProducts()" class="text-xs text-orange-400 hover:text-orange-300 underline">Publicar Catálogo Padrão na Nuvem</button>
+                        </div>
+                        <div id="admin-product-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Lista de Clientes Cadastrados na Nuvem -->
+                <div id="admin-section-clientes" class="space-y-3 hidden">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Pessoas Cadastradas no Site</h4>
+                            <p class="text-xs text-zinc-400">Sincronizado em tempo real com o banco de dados.</p>
+                        </div>
+                    </div>
+                    <div id="admin-clients-list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts da Aplicação + Sincronização em Tempo Real na Nuvem -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // CONFIGURAÇÃO DO WHATSAPP E CREDENCIAIS DO PROPRIETÁRIO
+        // ==========================================
+        const WHATSAPP_NUMBER = "5541997101825";
+        const OWNER_CREDENTIALS = {
+            user: "carrara",
+            pass: "1251"
+        };
+
+        // ==========================================
+        // CATÁLOGO PADRÃO INICIAL
+        // ==========================================
+        const defaultProducts = [
+            {
+                id: "ac1",
+                category: "acessorios",
+                title: "Carregador Turbo 35W USB-C + Cabo",
+                description: "Carregamento ultra rápido compatível com iPhone, Samsung, Motorola e Xiaomi.",
+                price: 89.90,
+                badge: "Mais Vendido",
+                image: "https://placehold.co/500x360/18181b/f97316?text=Carregador+Turbo+35W"
+            },
+            {
+                id: "ac2",
+                category: "acessorios",
+                title: "Película Hidrogel / Privacidade 3D",
+                description: "Aplicação na hora com alta resistência contra impactos e riscos.",
+                price: 39.90,
+                badge: "Aplicação Grátis",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Pelicula+3D+Premium"
+            },
+            {
+                id: "ac3",
+                category: "acessorios",
+                title: "Capa Anti-Impacto Silicone / MagSafe",
+                description: "Proteção reforçada nas bordas e câmera para diversos modelos.",
+                price: 49.90,
+                badge: "Vários Modelos",
+                image: "https://placehold.co/500x360/18181b/f97316?text=Capa+Anti-Impacto"
+            },
+            {
+                id: "ac4",
+                category: "acessorios",
+                title: "Fone Bluetooth TWS Pro com Estojo",
+                description: "Áudio estéreo grave potente, microfone para chamadas e bateria de longa duração.",
+                price: 119.90,
+                badge: "Sem Fio",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Fone+Bluetooth+TWS"
+            },
+            {
+                id: "inf1",
+                category: "informatica",
+                title: "Fonte Gamer 650W 80 Plus Bronze PFC Ativo",
+                description: "Energia estável e segura para setups gamers e estações de trabalho.",
+                price: 349.00,
+                badge: "Garantia 1 Ano",
+                image: "https://placehold.co/500x360/18181b/f97316?text=Fonte+650W+80+Plus"
+            },
+            {
+                id: "inf2",
+                category: "informatica",
+                title: "Placa de Vídeo RTX 3060 12GB GDDR6",
+                description: "Desempenho incrível em Full HD / Quad HD com Ray Tracing e DLSS.",
+                price: 1890.00,
+                badge: "Pronta Entrega",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Placa+de+Video+RTX"
+            },
+            {
+                id: "inf3",
+                category: "informatica",
+                title: "SSD NVMe M.2 1TB Alta Velocidade",
+                description: "Leitura de até 3500MB/s. Deixe seu PC ou notebook até 10x mais rápido.",
+                price: 389.00,
+                badge: "Upgrade",
+                image: "https://placehold.co/500x360/18181b/f97316?text=SSD+NVMe+1TB"
+            },
+            {
+                id: "inf4",
+                category: "informatica",
+                title: "Memória RAM DDR4 16GB (2x8GB) 3200MHz",
+                description: "Dissipador em alumínio para máxima performance em jogos e multitarefas.",
+                price: 279.00,
+                badge: "Dual Channel",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Memoria+RAM+16GB"
+            },
+            {
+                id: "cg1",
+                category: "celulares",
+                title: "iPhone 13 128GB - Seminovo Impecável",
+                description: "Saúde da bateria 92%, face ID ok, sem marcas de uso, acompanha cabo e garantia.",
+                price: 2890.00,
+                badge: "Seminovo Revisado",
+                image: "https://placehold.co/500x360/18181b/f97316?text=iPhone+13+128GB"
+            },
+            {
+                id: "cg4",
+                category: "celulares",
+                title: "Xiaomi Redmi Note 13 256GB / 8GB RAM",
+                description: "Aparelho novo na caixa, tela AMOLED 120Hz e câmera de 108MP.",
+                price: 1390.00,
+                badge: "Novo na Caixa",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Redmi+Note+13+256GB"
+            },
+            {
+                id: "cg2",
+                category: "consoles",
+                title: "PlayStation 5 Slim 1TB + 1 Controle DualSense",
+                description: "Console revisado com garantia da loja, pronto para jogar em 4K.",
+                price: 3450.00,
+                badge: "Novo / Lacrado",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=PlayStation+5+1TB"
+            },
+            {
+                id: "cg3",
+                category: "consoles",
+                title: "Xbox Series S 512GB SSD + Controle",
+                description: "Compacto e poderoso para Game Pass. Acompanha cabos originais e garantia.",
+                price: 1950.00,
+                badge: "Seminovo Top",
+                image: "https://placehold.co/500x360/18181b/f97316?text=Xbox+Series+S"
+            },
+            {
+                id: "3d1",
+                category: "3d",
+                title: "Suporte Articulado para Headset e Controles",
+                description: "Organize seu setup gamer com estilo. Disponível em preto, branco ou colorido.",
+                price: 55.00,
+                badge: "Impressão 3D",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Suporte+Gamer+3D"
+            },
+            {
+                id: "3d2",
+                category: "3d",
+                title: "Suporte de Mesa Ergonômico para Celular/Tablet",
+                description: "Ideal para assistir vídeos ou chamadas com passagem para cabo carregador.",
+                price: 35.00,
+                badge: "Pronta Entrega",
+                image: "https://placehold.co/500x360/18181b/f97316?text=Suporte+Celular+3D"
+            },
+            {
+                id: "3d3",
+                category: "3d",
+                title: "Action Figure / Busto Colecionável Personalizado",
+                description: "Impressão em alta definição de personagens de games, filmes e animes.",
+                price: 95.00,
+                badge: "Sob Encomenda",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Action+Figure+3D"
+            },
+            {
+                id: "3d4",
+                category: "3d",
+                title: "Peças Técnicas e Reposição Sob Medida",
+                description: "Engrenagens, tampas, suportes de parede e peças plásticas reforçadas em PETG.",
+                price: 45.00,
+                badge: "Projeto Custom",
+                image: "https://placehold.co/500x360/18181b/f97316?text=Pecas+Tecnicas+3D"
+            }
+        ];
+
+        // ==========================================
+        // ESTADO DA APLICAÇÃO
+        // ==========================================
+        let products = JSON.parse(localStorage.getItem('carraracell_products')) || [...defaultProducts];
+        let registeredClients = JSON.parse(localStorage.getItem('carraracell_clients')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('carraracell_session')) || null;
+        let currentCategory = 'todos';
+        let cart = [];
+
+        // ==========================================
+        // CONEXÃO COM FIREBASE (PROJETO CARRARA-CELL)
+        // ==========================================
+        let db = null;
+        let auth = null;
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBfaZVNKpIUqN04Wo_nwxh_2ygmcQ9cJIw",
+            authDomain: "carrara-cell.firebaseapp.com",
+            projectId: "carrara-cell",
+            storageBucket: "carrara-cell.firebasestorage.app",
+            messagingSenderId: "203494175702",
+            appId: "1:203494175702:web:46f29b61700fbeee34ea77"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        } catch (e) {
+            console.error("Erro ao configurar banco em nuvem:", e);
+        }
+
+        // Notificação visual (Toast)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        function updateClientsCounterUI() {
+            const countEl = document.getElementById('admin-clients-count');
+            const tabCountEl = document.getElementById('admin-tab-count');
+            if (countEl) countEl.textContent = registeredClients.length;
+            if (tabCountEl) tabCountEl.textContent = registeredClients.length;
+        }
+
+        // Escuta atualizações em tempo real na coleção 'products' e 'clients'
+        function startRealtimeListeners() {
+            if (!db) return;
+
+            const productsCol = collection(db, 'products');
+            onSnapshot(productsCol, (snapshot) => {
+                if (!snapshot.empty) {
+                    const cloudProducts = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudProducts.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    cloudProducts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    products = cloudProducts;
+                    localStorage.setItem('carraracell_products', JSON.stringify(products));
+                    renderProducts();
+                    if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                        renderAdminList();
+                    }
+                }
+            }, (err) => {
+                console.error("Erro na sincronização em tempo real:", err);
+            });
+
+            const clientsCol = collection(db, 'clients');
+            onSnapshot(clientsCol, (snapshot) => {
+                const cloudClients = [];
+                snapshot.forEach((docSnap) => {
+                    cloudClients.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                cloudClients.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                registeredClients = cloudClients;
+                localStorage.setItem('carraracell_clients', JSON.stringify(registeredClients));
+                updateClientsCounterUI();
+                if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                    renderAdminClientsList();
+                }
+            }, (err) => {
+                console.error("Erro na sincronização de clientes:", err);
+            });
+        }
+
+        async function initCloudSync() {
+            const statusDot = document.getElementById('cloud-dot');
+            const statusText = document.getElementById('cloud-text');
+            const adminBadge = document.getElementById('admin-cloud-badge');
+
+            if (!auth || !db) {
+                if (statusText) statusText.textContent = "Modo Offline";
+                return;
+            }
+
+            startRealtimeListeners();
+
+            try {
+                await signInAnonymously(auth);
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        if (statusDot) {
+                            statusDot.classList.remove('bg-amber-400', 'animate-pulse');
+                            statusDot.classList.add('bg-lime-400');
+                        }
+                        if (statusText) statusText.textContent = "Catálogo Atualizado";
+                        if (adminBadge) {
+                            adminBadge.textContent = "Conectado ao Vivo";
+                            adminBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-lime-400/20 text-lime-400";
+                        }
+                    }
+                });
+            } catch (error) {
+                if (statusText) statusText.textContent = "Conectado";
+            }
+        }
+
+        // ==========================================
+        // FORMATAÇÃO E VITRINE
+        // ==========================================
+        function formatCurrency(value) {
+            return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        window.filterCategory = function(category) {
+            currentCategory = category;
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800', 'font-medium');
+                    btn.classList.add('bg-orange-500', 'text-zinc-950', 'font-bold');
+                } else {
+                    btn.classList.add('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800', 'font-medium');
+                    btn.classList.remove('bg-orange-500', 'text-zinc-950', 'font-bold');
+                }
+            });
+
+            renderProducts();
+        };
+
+        window.renderProducts = function() {
+            const grid = document.getElementById('products-grid');
+            const search = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'todos' || p.category === currentCategory;
+                const matchSearch = p.title.toLowerCase().includes(search) || p.description.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-zinc-900/40 rounded-2xl border border-zinc-800">
+                        <p class="text-zinc-400">Nenhum item encontrado para sua busca.</p>
+                        <button onclick="document.getElementById('search-input').value=''; filterCategory('todos');" class="mt-3 text-sm text-orange-400 hover:underline">Limpar filtros</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="bg-zinc-900/90 border border-zinc-800 hover:border-orange-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all group">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[16/11] bg-zinc-950">
+                            <img src="${product.image}" alt="${product.title}" onerror="this.src='https://placehold.co/500x360/18181b/f97316?text=Produto'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            ${product.badge ? `<span class="absolute top-3 left-3 bg-zinc-950/90 backdrop-blur-md border border-orange-500/40 text-orange-400 text-[11px] font-bold px-2.5 py-1 rounded-lg">${product.badge}</span>` : ''}
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-white text-base leading-snug group-hover:text-orange-400 transition-colors">${product.title}</h3>
+                            <p class="text-xs text-zinc-400 mt-2 line-clamp-2">${product.description}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-0 mt-auto space-y-3">
+                        <div class="flex items-baseline justify-between border-t border-zinc-800/80 pt-3">
+                            <span class="text-xs text-zinc-500">Valor:</span>
+                            <span class="text-lg font-extrabold text-lime-400">${formatCurrency(product.price)}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addToCart('${product.id}')" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-orange-500 text-zinc-200 hover:text-zinc-950 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                Adicionar
+                            </button>
+                            <button onclick="buySingleWhatsApp('${product.id}')" class="py-2.5 px-3 rounded-xl bg-lime-400/15 hover:bg-lime-400 text-lime-400 hover:text-zinc-950 border border-lime-400/30 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        };
+
+        // ==========================================
+        // FUNÇÕES DO CARRINHO
+        // ==========================================
+        window.addToCart = function(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${prod.title}" adicionado!`);
+        };
+
+        window.changeQty = function(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalEl.textContent = formatCurrency(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center mx-auto text-zinc-500">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm text-zinc-400">Sua lista de pedido está vazia.</p>
+                        <p class="text-xs text-zinc-500">Adicione acessórios, peças ou itens 3D para enviar tudo de uma vez no WhatsApp.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <h4 class="text-sm font-semibold text-white truncate">${item.title}</h4>
+                            <p class="text-xs text-lime-400 font-bold mt-0.5">${formatCurrency(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg p-1">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-zinc-400 hover:text-white">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-zinc-400 hover:text-white">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        window.toggleCart = function() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        };
+
+        // ==========================================
+        // INTEGRAÇÃO DIRETA COM O WHATSAPP
+        // ==========================================
+        function getClientPrefix() {
+            if (currentUser && currentUser.role === 'client') {
+                return ` (Cliente: *${currentUser.name}*)`;
+            }
+            return '';
+        }
+
+        window.openDirectWhatsApp = function(message) {
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        };
+
+        window.buySingleWhatsApp = function(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+            const msg = `Olá *Carrara Cell*!${getClientPrefix()} Tenho interesse neste produto que vi no aplicativo:\n\n*Produto:* ${prod.title}\n*Valor:* ${formatCurrency(prod.price)}\n\nEstá disponível?`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        window.checkoutWhatsApp = function() {
+            if (cart.length === 0) {
+                showToast("Adicione pelo menos 1 item antes de enviar!");
+                return;
+            }
+            let msg = `Olá *Carrara Cell*!${getClientPrefix()} Gostaria de fazer o seguinte pedido pelo aplicativo:\n\n`;
+            let total = 0;
+            cart.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                msg += `• ${item.qty}x ${item.title} — ${formatCurrency(sub)}\n`;
+            });
+            msg += `\n*Total Estimado:* ${formatCurrency(total)}\n\nAguardo confirmação de disponibilidade!`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        window.addQuickIssue = function(text) {
+            const area = document.getElementById('repair-issue');
+            if (area.value.trim() === '') {
+                area.value = text;
+            } else if (!area.value.includes(text)) {
+                area.value += `, ${text}`;
+            }
+        };
+
+        window.sendRepairWhatsApp = function() {
+            const type = document.getElementById('repair-device-type').value;
+            const model = document.getElementById('repair-model').value.trim();
+            const issue = document.getElementById('repair-issue').value.trim();
+
+            if (!model || !issue) {
+                showToast("Preencha o modelo e o problema do aparelho!");
+                return;
+            }
+
+            const msg = `🔧 *ORÇAMENTO DE ASSISTÊNCIA - CARRARA CELL*${getClientPrefix()}\n\n` +
+                        `*Aparelho:* ${type}\n` +
+                        `*Marca/Modelo:* ${model}\n` +
+                        `*Problema/Serviço:* ${issue}\n\n` +
+                        `Poderia me informar o prazo e valor estimado?`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        window.send3DWhatsApp = function() {
+            const material = document.getElementById('print3d-material').value;
+            const color = document.getElementById('print3d-color').value.trim() || "A combinar";
+            const desc = document.getElementById('print3d-desc').value.trim();
+
+            if (!desc) {
+                showToast("Descreva a peça ou projeto 3D que deseja!");
+                return;
+            }
+
+            const msg = `🧊 *ENCOMENDA IMPRESSÃO 3D - CARRARA CELL*${getClientPrefix()}\n\n` +
+                        `*Material:* ${material}\n` +
+                        `*Cor desejada:* ${color}\n` +
+                        `*Detalhes do Projeto:* ${desc}\n\n` +
+                        `Gostaria de um orçamento para imprimir essa peça!`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        // ==========================================
+        // SISTEMA DE LOGIN INDIVIDUAL (CLIENTES & PROPRIETÁRIO)
+        // ==========================================
+        window.openAuthModal = function() {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            updateAuthUI();
+        };
+
+        window.closeAuthModal = function() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        };
+
+        window.switchAuthTab = function(tab) {
+            const tabs = ['client-login', 'client-register', 'owner-login'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const form = document.getElementById(`form-${t}`);
+                if (t === tab) {
+                    btn.classList.add('bg-orange-500', 'text-zinc-950');
+                    btn.classList.remove('text-zinc-400');
+                    form.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-orange-500', 'text-zinc-950');
+                    btn.classList.add('text-zinc-400');
+                    form.classList.add('hidden');
+                }
+            });
+        };
+
+        window.registerClient = async function() {
+            const name = document.getElementById('reg-client-name').value.trim();
+            const contact = document.getElementById('reg-client-id').value.trim().toLowerCase();
+            const pass = document.getElementById('reg-client-pass').value.trim();
+
+            if (!name || !contact || pass.length < 4) {
+                showToast("Preencha nome, contato e senha (mín. 4 dígitos).");
+                return;
+            }
+
+            if (registeredClients.some(c => c.contact === contact)) {
+                showToast("Este contato já possui cadastro! Faça login.");
+                window.switchAuthTab('client-login');
+                return;
+            }
+
+            const clientId = 'cli_' + Date.now();
+            const newClient = {
+                id: clientId,
+                name,
+                contact,
+                pass,
+                role: 'client',
+                createdAt: Date.now()
+            };
+
+            try {
+                if (db) {
+                    await setDoc(doc(db, 'clients', clientId), newClient);
+                }
+            } catch (err) {
+                console.error("Erro ao salvar cliente na nuvem:", err);
+            }
+
+            registeredClients.unshift(newClient);
+            localStorage.setItem('carraracell_clients', JSON.stringify(registeredClients));
+            updateClientsCounterUI();
+
+            currentUser = newClient;
+            localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
+            updateAuthUI();
+            window.closeAuthModal();
+            showToast(`Bem-vindo(a), ${name}!`);
+        };
+
+        window.loginClient = function() {
+            const contact = document.getElementById('login-client-id').value.trim().toLowerCase();
+            const pass = document.getElementById('login-client-pass').value.trim();
+
+            const found = registeredClients.find(c => c.contact === contact && c.pass === pass);
+            if (!found) {
+                showToast("Usuário ou senha incorretos!");
+                return;
+            }
+
+            currentUser = found;
+            localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
+            updateAuthUI();
+            window.closeAuthModal();
+            showToast(`Olá, ${found.name}!`);
+        };
+
+        window.loginOwner = function() {
+            const user = document.getElementById('owner-user').value.trim().toLowerCase();
+            const pass = document.getElementById('owner-pass').value.trim();
+
+            if (user === OWNER_CREDENTIALS.user && pass === OWNER_CREDENTIALS.pass) {
+                currentUser = {
+                    name: "Proprietário Carrara Cell",
+                    contact: "(41) 99710-1825",
+                    role: "owner"
+                };
+                localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
+                updateAuthUI();
+                window.closeAuthModal();
+                showToast("Modo Proprietário ativado!");
+            } else {
+                showToast("Credenciais de proprietário inválidas!");
+            }
+        };
+
+        window.logoutUser = function() {
+            currentUser = null;
+            localStorage.removeItem('carraracell_session');
+            updateAuthUI();
+            window.closeAuthModal();
+            showToast("Você saiu da conta.");
+        };
+
+        function updateAuthUI() {
+            const adminBtn = document.getElementById('btn-admin-panel');
+            const userDisplay = document.getElementById('user-display-name');
+            const loggedView = document.getElementById('auth-logged-view');
+            const formsView = document.getElementById('auth-forms-view');
+            const profileAdminBtn = document.getElementById('profile-open-admin');
+
+            if (currentUser) {
+                userDisplay.textContent = currentUser.name.split(' ')[0];
+                loggedView.classList.remove('hidden');
+                formsView.classList.add('hidden');
+
+                document.getElementById('profile-name').textContent = currentUser.name;
+                document.getElementById('profile-contact').textContent = currentUser.contact;
+                document.getElementById('profile-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+
+                if (currentUser.role === 'owner') {
+                    adminBtn.classList.remove('hidden');
+                    profileAdminBtn.classList.remove('hidden');
+                    document.getElementById('profile-role-badge').textContent = "Proprietário (Admin)";
+                } else {
+                    adminBtn.classList.add('hidden');
+                    profileAdminBtn.classList.add('hidden');
+                    document.getElementById('profile-role-badge').textContent = "Cliente Verificado";
+                }
+            } else {
+                userDisplay.textContent = "Entrar";
+                adminBtn.classList.add('hidden');
+                loggedView.classList.add('hidden');
+                formsView.classList.remove('hidden');
+            }
+        }
+
+        // ==========================================
+        // GERENCIADOR DE FOTOS E PREÇOS (TEMPO REAL NO FIREBASE)
+        // ==========================================
+        let tempUploadedImage = "";
+
+        function isOwnerAuthenticated() {
+            return currentUser && currentUser.role === 'owner';
+        }
+
+        window.toggleAdminModal = function() {
+            if (!isOwnerAuthenticated()) {
+                showToast("Acesso restrito! Entre como Proprietário.");
+                window.openAuthModal();
+                window.switchAuthTab('owner-login');
+                return;
+            }
+            const modal = document.getElementById('admin-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                updateClientsCounterUI();
+                renderAdminList();
+                renderAdminClientsList();
+            }
+        };
+
+        window.switchAdminSection = function(section) {
+            const prodTab = document.getElementById('admin-tab-produtos');
+            const cliTab = document.getElementById('admin-tab-clientes');
+            const prodSec = document.getElementById('admin-section-produtos');
+            const cliSec = document.getElementById('admin-section-clientes');
+
+            if (section === 'produtos') {
+                prodTab.classList.add('bg-orange-500', 'text-zinc-950');
+                prodTab.classList.remove('text-zinc-400');
+                cliTab.classList.remove('bg-orange-500', 'text-zinc-950');
+                cliTab.classList.add('text-zinc-400');
+                prodSec.classList.remove('hidden');
+                cliSec.classList.add('hidden');
+            } else {
+                cliTab.classList.add('bg-orange-500', 'text-zinc-950');
+                cliTab.classList.remove('text-zinc-400');
+                prodTab.classList.remove('bg-orange-500', 'text-zinc-950');
+                prodTab.classList.add('text-zinc-400');
+                cliSec.classList.remove('hidden');
+                prodSec.classList.add('hidden');
+                renderAdminClientsList();
+            }
+            lucide.createIcons();
+        };
+
+        function renderAdminClientsList() {
+            const list = document.getElementById('admin-clients-list');
+            if (!list) return;
+
+            if (registeredClients.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-xl text-center">
+                        <p class="text-xs text-zinc-400">Nenhum cliente se cadastrou ainda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = registeredClients.map((c, idx) => {
+                const dateStr = c.createdAt
+                    ? new Date(c.createdAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                    : 'Cadastro recente';
+                const cleanPhone = (c.contact || '').replace(/\D/g, '');
+                const waUrl = cleanPhone.length >= 10
+                    ? `https://wa.me/${cleanPhone.startsWith('55') ? cleanPhone : '55' + cleanPhone}?text=${encodeURIComponent(`Olá ${c.name}! Aqui é da Carrara Cell, vimos seu cadastro em nosso site!`)}`
+                    : null;
+
+                return `
+                    <div class="bg-zinc-950 border border-zinc-800 p-3.5 rounded-xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-full bg-orange-500/20 text-orange-400 font-extrabold text-xs flex items-center justify-center shrink-0">
+                                ${registeredClients.length - idx}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-white truncate">${c.name}</p>
+                                <p class="text-xs text-zinc-400 truncate">${c.contact}</p>
+                                <p class="text-[10px] text-zinc-500 mt-0.5">${dateStr}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${waUrl ? `
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="bg-lime-400/15 hover:bg-lime-400 text-lime-400 hover:text-zinc-950 border border-lime-400/30 px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Chamar
+                                </a>
+                            ` : ''}
+                            <button onclick="deleteClientRecord('${c.id}')" title="Remover cadastro" class="p-1.5 text-zinc-500 hover:text-red-400 rounded-lg hover:bg-zinc-800">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        window.deleteClientRecord = async function(clientId) {
+            if (!isOwnerAuthenticated()) return;
+            try {
+                if (db && clientId) {
+                    await deleteDoc(doc(db, 'clients', clientId));
+                }
+                registeredClients = registeredClients.filter(c => c.id !== clientId);
+                localStorage.setItem('carraracell_clients', JSON.stringify(registeredClients));
+                updateClientsCounterUI();
+                renderAdminClientsList();
+                showToast("Cadastro removido.");
+            } catch (err) {
+                showToast("Erro ao remover cadastro.");
+            }
+        };
+
+        function processImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 480;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.72));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.previewAdminPhoto = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            document.getElementById('admin-file-label').textContent = file.name;
+            processImageFile(file, (dataUrl) => {
+                tempUploadedImage = dataUrl;
+                const prev = document.getElementById('admin-photo-preview');
+                prev.src = dataUrl;
+                prev.classList.remove('hidden');
+            });
+        };
+
+        window.addNewProductWithPhoto = async function() {
+            if (!isOwnerAuthenticated()) return;
+            const category = document.getElementById('admin-category').value;
+            const title = document.getElementById('admin-title').value.trim();
+            const price = parseFloat(document.getElementById('admin-price').value);
+            const badge = document.getElementById('admin-badge').value.trim();
+            const description = document.getElementById('admin-desc').value.trim() || "Disponível na Carrara Cell.";
+
+            if (!title || isNaN(price)) {
+                showToast("Preencha o nome e o preço do produto!");
+                return;
+            }
+
+            const btnSave = document.getElementById('btn-save-product');
+            btnSave.disabled = true;
+            btnSave.textContent = "Publicando...";
+
+            const newId = 'prod_' + Date.now();
+            const newProd = {
+                id: newId,
+                category,
+                title,
+                description,
+                price,
+                badge,
+                image: tempUploadedImage || `https://placehold.co/500x360/18181b/f97316?text=${encodeURIComponent(title)}`,
+                createdAt: Date.now()
+            };
+
+            try {
+                if (db) {
+                    await setDoc(doc(db, 'products', newId), newProd);
+                } else {
+                    products.unshift(newProd);
+                    localStorage.setItem('carraracell_products', JSON.stringify(products));
+                    renderProducts();
+                    renderAdminList();
+                }
+
+                document.getElementById('admin-title').value = '';
+                document.getElementById('admin-price').value = '';
+                document.getElementById('admin-badge').value = '';
+                document.getElementById('admin-desc').value = '';
+                document.getElementById('admin-file-label').textContent = 'Escolher Foto da Galeria / Câmera';
+                document.getElementById('admin-photo-preview').classList.add('hidden');
+                tempUploadedImage = '';
+
+                showToast("Publicado em tempo real para todos!");
+            } catch (error) {
+                showToast("Erro Firebase (" + (error.code || "permissão") + ")");
+            } finally {
+                btnSave.disabled = false;
+                btnSave.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4"></i> Publicar na Vitrine`;
+                lucide.createIcons();
+            }
+        };
+
+        window.updateProductPhoto = function(productId, inputEl) {
+            if (!isOwnerAuthenticated()) return;
+            if (inputEl.files && inputEl.files[0]) {
+                showToast("Enviando foto para a nuvem...");
+                processImageFile(inputEl.files[0], async (newImg) => {
+                    try {
+                        if (db) {
+                            const existing = products.find(p => p.id === productId) || {};
+                            await setDoc(doc(db, 'products', productId), {
+                                ...existing,
+                                id: productId,
+                                image: newImg
+                            }, { merge: true });
+                        } else {
+                            const prod = products.find(p => p.id === productId);
+                            if (prod) prod.image = newImg;
+                            localStorage.setItem('carraracell_products', JSON.stringify(products));
+                            renderProducts();
+                            renderAdminList();
+                        }
+                        showToast("Foto atualizada para todos!");
+                    } catch (err) {
+                        showToast("Erro Firebase (" + (err.code || "permissão") + ")");
+                    }
+                });
+            }
+        };
+
+        window.updateProductPrice = async function(productId, newPriceValue) {
+            if (!isOwnerAuthenticated()) return;
+            const parsed = parseFloat(newPriceValue);
+            if (isNaN(parsed) || parsed < 0) {
+                showToast("Digite um valor válido!");
+                return;
+            }
+            try {
+                if (db) {
+                    const existing = products.find(p => p.id === productId) || {};
+                    await setDoc(doc(db, 'products', productId), {
+                        ...existing,
+                        id: productId,
+                        price: parsed
+                    }, { merge: true });
+                } else {
+                    const prod = products.find(p => p.id === productId);
+                    if (prod) prod.price = parsed;
+                    localStorage.setItem('carraracell_products', JSON.stringify(products));
+                    renderProducts();
+                    renderAdminList();
+                }
+                showToast("Preço atualizado em tempo real!");
+            } catch (err) {
+                showToast("Erro Firebase (" + (err.code || "permissão") + ")");
+            }
+        };
+
+        window.deleteProduct = async function(productId) {
+            if (!isOwnerAuthenticated()) return;
+            try {
+                if (db) {
+                    await deleteDoc(doc(db, 'products', productId));
+                }
+                products = products.filter(p => p.id !== productId);
+                localStorage.setItem('carraracell_products', JSON.stringify(products));
+                renderProducts();
+                renderAdminList();
+                showToast("Item removido.");
+            } catch (err) {
+                showToast("Erro Firebase (" + (err.code || "permissão") + ")");
+            }
+        };
+
+        window.resetDefaultProducts = async function() {
+            if (!isOwnerAuthenticated()) return;
+            showToast("Sincronizando catálogo padrão...");
+            try {
+                if (db) {
+                    for (let i = 0; i < defaultProducts.length; i++) {
+                        const item = defaultProducts[i];
+                        await setDoc(doc(db, 'products', item.id), {
+                            ...item,
+                            createdAt: Date.now() - (i * 1000)
+                        }, { merge: true });
+                    }
+                } else {
+                    products = [...defaultProducts];
+                    localStorage.setItem('carraracell_products', JSON.stringify(products));
+                    renderProducts();
+                    renderAdminList();
+                }
+                showToast("Catálogo padrão sincronizado!");
+            } catch (err) {
+                showToast("Erro Firebase (" + (err.code || "permissão") + ")");
+            }
+        };
+
+        function renderAdminList() {
+            const list = document.getElementById('admin-product-list');
+            list.innerHTML = products.map(p => `
+                <div class="bg-zinc-950 border border-zinc-800 p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/18181b/f97316?text=Foto'" class="w-12 h-12 rounded-lg object-cover bg-zinc-800 shrink-0">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-white truncate">${p.title}</p>
+                            <div class="flex items-center gap-1.5 mt-1">
+                                <span class="text-xs text-zinc-400">R$</span>
+                                <input type="number" step="0.01" value="${Number(p.price).toFixed(2)}" onchange="updateProductPrice('${p.id}', this.value)" class="w-24 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-lime-400 font-bold focus:border-orange-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                        <label class="cursor-pointer bg-orange-500/20 hover:bg-orange-500 text-orange-400 hover:text-zinc-950 border border-orange-500/30 px-2.5 py-1.5 rounded-lg text-xs font-bold transition">
+                            Trocar Foto
+                            <input type="file" accept="image/*" onchange="updateProductPhoto('${p.id}', this)" class="hidden">
+                        </label>
+                        <button onclick="deleteProduct('${p.id}')" title="Excluir item" class="p-1.5 text-zinc-400 hover:text-red-400 rounded-lg hover:bg-zinc-800">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Inicialização
+        updateAuthUI();
+        updateClientsCounterUI();
+        renderProducts();
+        updateCartUI();
+        lucide.createIcons();
+        initCloudSync();
+    </script>
+</body>
+</html>
