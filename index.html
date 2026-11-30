@@ -152,7 +152,76 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden border-b border-zinc-800/80 bg-gradient-to-b from-zinc-900 via-zinc-950 to-zinc-950 py-12 sm:py-20">
+    <section class="relative overflow-hidden border-b border-zinc-800/80 bg-zinc-950 py-12 sm:py-20">
+        <!-- Cenário de Fundo Técnico (Circuitos, Placa-Mãe & Microeletrônica) -->
+        <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+            <svg class="w-full h-full object-cover opacity-35" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <pattern id="pcb-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#27272a" stroke-width="1"/>
+                        <circle cx="0" cy="0" r="2" fill="#3f3f46"/>
+                    </pattern>
+                    <linearGradient id="trace-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f97316" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#a3e635" stop-opacity="0.2"/>
+                    </linearGradient>
+                    <linearGradient id="trace-lime" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#a3e635" stop-opacity="0.65"/>
+                        <stop offset="100%" stop-color="#f97316" stop-opacity="0.15"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Grade base estilo bancada técnica -->
+                <rect width="1440" height="700" fill="url(#pcb-grid)"/>
+
+                <!-- Trilhas de Placa-Mãe Esquerda -->
+                <g stroke="url(#trace-orange)" stroke-width="2.5" fill="none" stroke-linecap="round">
+                    <path d="M -20 120 H 180 L 240 180 H 420 L 460 220 H 560"/>
+                    <path d="M -20 150 H 160 L 220 210 H 390 L 440 260 H 520"/>
+                    <path d="M -20 520 H 210 L 280 450 H 460 L 510 400 H 610"/>
+                    <path d="M 80 700 V 580 L 150 510 V 360 L 210 300 H 340"/>
+                </g>
+
+                <!-- Trilhas de Placa-Mãe Direita -->
+                <g stroke="url(#trace-lime)" stroke-width="2.5" fill="none" stroke-linecap="round">
+                    <path d="M 1460 110 H 1240 L 1170 180 H 980 L 920 240 H 820"/>
+                    <path d="M 1460 560 H 1210 L 1130 480 H 940 L 880 420 H 780"/>
+                    <path d="M 1320 0 V 140 L 1250 210 V 350 L 1180 420 H 1040"/>
+                </g>
+
+                <!-- Pontos de Solda (Pads) -->
+                <g fill="#09090b" stroke="#f97316" stroke-width="2.5">
+                    <circle cx="560" cy="220" r="6"/>
+                    <circle cx="520" cy="260" r="5"/>
+                    <circle cx="610" cy="400" r="6"/>
+                    <circle cx="340" cy="300" r="5"/>
+                </g>
+                <g fill="#09090b" stroke="#a3e635" stroke-width="2.5">
+                    <circle cx="820" cy="240" r="6"/>
+                    <circle cx="780" cy="420" r="6"/>
+                    <circle cx="1040" cy="420" r="5"/>
+                </g>
+
+                <!-- Processador / Chip Central Ilustrativo -->
+                <g transform="translate(650, 260)" opacity="0.65">
+                    <rect x="0" y="0" width="140" height="140" rx="16" fill="#18181b" stroke="#f97316" stroke-width="2"/>
+                    <rect x="18" y="18" width="104" height="104" rx="10" fill="#09090b" stroke="#a3e635" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <circle cx="70" cy="70" r="24" fill="none" stroke="#f97316" stroke-width="1.5"/>
+                    <!-- Pinos do Chip -->
+                    <g stroke="#71717a" stroke-width="3" stroke-linecap="round">
+                        <line x1="30" y1="-12" x2="30" y2="0"/><line x1="55" y1="-12" x2="55" y2="0"/><line x1="85" y1="-12" x2="85" y2="0"/><line x1="110" y1="-12" x2="110" y2="0"/>
+                        <line x1="30" y1="140" x2="30" y2="152"/><line x1="55" y1="140" x2="55" y2="152"/><line x1="85" y1="140" x2="85" y2="152"/><line x1="110" y1="140" x2="110" y2="152"/>
+                        <line x1="-12" y1="30" x2="0" y2="30"/><line x1="-12" y1="55" x2="0" y2="55"/><line x1="-12" y1="85" x2="0" y2="85"/><line x1="-12" y1="110" x2="0" y2="110"/>
+                        <line x1="140" y1="30" x2="152" y2="30"/><line x1="140" y1="55" x2="152" y2="55"/><line x1="140" y1="85" x2="152" y2="85"/><line x1="140" y1="110" x2="152" y2="110"/>
+                    </g>
+                </g>
+            </svg>
+            <!-- Brilho ambiente suave laranja e verde-lima -->
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-orange-500/15 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-lime-400/10 rounded-full blur-3xl"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/60 via-transparent to-zinc-950"></div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
@@ -521,8 +590,8 @@
                 <!-- Aba 1: Login Cliente -->
                 <div id="form-client-login" class="space-y-3">
                     <div>
-                        <label class="block text-xs text-zinc-400 mb-1">Seu E-mail ou WhatsApp</label>
-                        <input type="text" id="login-client-id" placeholder="Ex: cliente@email.com ou (41) 99999-9999" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
+                        <label class="block text-xs text-zinc-400 mb-1">Seu Número de Celular / WhatsApp</label>
+                        <input type="tel" id="login-client-id" oninput="formatPhoneInput(this)" maxlength="15" placeholder="Ex: (41) 99999-9999" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs text-zinc-400 mb-1">Sua Senha</label>
@@ -540,8 +609,8 @@
                         <input type="text" id="reg-client-name" placeholder="Ex: João Silva" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs text-zinc-400 mb-1">Seu WhatsApp ou E-mail (será seu login)</label>
-                        <input type="text" id="reg-client-id" placeholder="Ex: (41) 98888-7777" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
+                        <label class="block text-xs text-zinc-400 mb-1">Seu Número de Celular / WhatsApp (será seu login)</label>
+                        <input type="tel" id="reg-client-id" oninput="formatPhoneInput(this)" maxlength="15" placeholder="Ex: (41) 98888-7777" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-orange-500 focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs text-zinc-400 mb-1">Crie uma Senha</label>
@@ -1261,18 +1330,32 @@
             });
         };
 
+        window.formatPhoneInput = function(input) {
+            let digits = input.value.replace(/\D/g, '').slice(0, 11);
+            if (digits.length > 6) {
+                input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+            } else if (digits.length > 2) {
+                input.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+            } else if (digits.length > 0) {
+                input.value = `(${digits}`;
+            } else {
+                input.value = '';
+            }
+        };
+
         window.registerClient = async function() {
             const name = document.getElementById('reg-client-name').value.trim();
-            const contact = document.getElementById('reg-client-id').value.trim().toLowerCase();
+            const rawPhone = document.getElementById('reg-client-id').value.trim();
+            const phoneDigits = rawPhone.replace(/\D/g, '');
             const pass = document.getElementById('reg-client-pass').value.trim();
 
-            if (!name || !contact || pass.length < 4) {
-                showToast("Preencha nome, contato e senha (mín. 4 dígitos).");
+            if (!name || phoneDigits.length < 10 || pass.length < 4) {
+                showToast("Preencha nome, celular com DDD e senha (mín. 4 dígitos).");
                 return;
             }
 
-            if (registeredClients.some(c => c.contact === contact)) {
-                showToast("Este contato já possui cadastro! Faça login.");
+            if (registeredClients.some(c => (c.contact || '').replace(/\D/g, '') === phoneDigits)) {
+                showToast("Este celular já possui cadastro! Faça login.");
                 window.switchAuthTab('client-login');
                 return;
             }
@@ -1281,7 +1364,7 @@
             const newClient = {
                 id: clientId,
                 name,
-                contact,
+                contact: rawPhone,
                 pass,
                 role: 'client',
                 createdAt: Date.now()
@@ -1307,12 +1390,17 @@
         };
 
         window.loginClient = function() {
-            const contact = document.getElementById('login-client-id').value.trim().toLowerCase();
+            const phoneDigits = document.getElementById('login-client-id').value.replace(/\D/g, '');
             const pass = document.getElementById('login-client-pass').value.trim();
 
-            const found = registeredClients.find(c => c.contact === contact && c.pass === pass);
+            if (phoneDigits.length < 10) {
+                showToast("Digite um número de celular válido com DDD!");
+                return;
+            }
+
+            const found = registeredClients.find(c => (c.contact || '').replace(/\D/g, '') === phoneDigits && c.pass === pass);
             if (!found) {
-                showToast("Usuário ou senha incorretos!");
+                showToast("Celular ou senha incorretos!");
                 return;
             }
 
