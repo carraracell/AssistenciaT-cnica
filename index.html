@@ -1108,7 +1108,18 @@
                         updateAuthUI();
                     }
                 } else {
-                    signInAnonymously(auth).catch(() => {});
+                    if (statusDot) {
+                        statusDot.classList.remove('bg-amber-400', 'animate-pulse');
+                        statusDot.classList.add('bg-lime-400');
+                    }
+                    if (statusText) statusText.textContent = "Catálogo Online";
+                    if (adminBadge) {
+                        adminBadge.textContent = "Aguardando Login";
+                        adminBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400";
+                    }
+                    signInAnonymously(auth).catch(() => {
+                        // Caso o login anônimo esteja desativado no Firebase, a vitrine pública continua funcionando normalmente
+                    });
                 }
             });
         }
@@ -1436,87 +1447,18 @@
                 if (db) {
                     await setDoc(doc(db, 'clients', clientId), newClient);
                 }
-            } catch (err) {
-                console.error("Erro ao salvar cliente na nuvem:", err);
-            }
+                registeredClients.unshift(newClient);
+                localStorage.setItem('carraracell_clients', JSON.stringify(registeredClients));
+                updateClientsCounterUI();
 
-            registeredClients.unshift(newClient);
-            localStorage.setItem('carraracell_clients', JSON.stringify(registeredClients));
-            updateClientsCounterUI();
-
-            currentUser = newClient;
-            localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
-            updateAuthUI();
-            window.closeAuthModal();
-            showToast(`Bem-vindo(a), ${name}!`);
-        };
-
-        window.loginClient = function() {
-            const rawInput = document.getElementById('login-client-id').value.trim();
-            const phoneDigits = normalizePhone(rawInput);
-            const pass = document.getElementById('login-client-pass').value.trim();
-
-            if (phoneDigits.length < 10) {
-                showToast("Digite seu número de celular com DDD!");
-                return;
-            }
-
-            const found = registeredClients.find(c => normalizePhone(c.contact) === phoneDigits && c.pass === pass);
-            if (!found) {
-                showToast("Número de celular ou senha incorretos!");
-                return;
-            }
-
-            currentUser = found;
-            localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
-            updateAuthUI();
-            window.closeAuthModal();
-            showToast(`Olá, ${found.name}!`);
-        };
-
-        window.loginOwner = async function() {
-            const email = document.getElementById('owner-user').value.trim();
-            const pass = document.getElementById('owner-pass').value.trim();
-            const btn = document.getElementById('btn-owner-login');
-
-            if (!email || !pass) {
-                showToast("Preencha o e-mail e a senha do proprietário!");
-                return;
-            }
-
-            if (!auth) {
-                showToast("Serviço de autenticação indisponível.");
-                return;
-            }
-
-            btn.disabled = true;
-            btn.textContent = "Autenticando...";
-
-            try {
-                const userCredential = await signInWithEmailAndPassword(auth, email, pass);
-                const fbUser = userCredential.user;
-                currentUser = {
-                    name: "Proprietário Carrara Cell",
-                    contact: fbUser.email,
-                    uid: fbUser.uid,
-                    role: "owner"
-                };
+                currentUser = newClient;
                 localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
                 updateAuthUI();
                 window.closeAuthModal();
-                showToast("Modo Proprietário autenticado com sucesso!");
+                showToast(`Bem-vindo(a), ${name}!`);
             } catch (err) {
-                console.error("Erro login proprietário:", err);
-                if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
-                    showToast("E-mail ou senha incorretos no Firebase!");
-                } else if (err.code === 'auth/operation-not-allowed') {
-                    showToast("Ative 'E-mail/senha' no Authentication do Firebase!");
-                } else {
-                    showToast("Erro ao entrar (" + (err.code || "verifique os dados") + ")");
-                }
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "Acessar Painel Blindado";
+                console.error("Erro ao salvar cliente na nuvem:", err);
+                showToast("Erro ao registrar na nuvem (" + (err.code || "verifique as regras") + ")");
             }
         };
 
@@ -1524,7 +1466,7 @@
             if (currentUser && currentUser.role === 'owner' && auth) {
                 try {
                     await signOut(auth);
-                    await signInAnonymously(auth);
+                    await signInAnonymously(auth).catch(() => {});
                 } catch (e) {}
             }
             currentUser = null;
@@ -1807,11 +1749,16 @@
 
         window.updateProductPrice = async function(productId, newPriceValue) {
             if (!isOwnerAuthenticated()) return;
-            const parsed = parseFloat(newPriceValue);
+            const parsed = parseFloat(String(newPriceValue).replace(',', '.'));
             if (isNaN(parsed) || parsed < 0) {
                 showToast("Digite um valor válido!");
                 return;
             }
+            if (auth && (!auth.currentUser || auth.currentUser.isAnonymous)) {
+                showToast("Sessão expirada! Faça login novamente na aba Proprietário.");
+                return;
+            }
+            showToast("Salvando novo valor...");
             try {
                 if (db) {
                     const existing = products.find(p => p.id === productId) || {};
@@ -1829,7 +1776,8 @@
                 }
                 showToast("Preço atualizado em tempo real!");
             } catch (err) {
-                showToast("Erro Firebase (" + (err.code || "permissão") + ")");
+                console.error("Erro ao salvar preço:", err);
+                showToast("Bloqueado pelo Firestore (" + (err.code || "verifique seu UID nas Regras") + ")");
             }
         };
 
@@ -1843,22 +1791,22 @@
                 localStorage.setItem('carraracell_products', JSON.stringify(products));
                 renderProducts();
                 renderAdminList();
-                showToast("Item removido.");
+                showToast("Item removido com sucesso!");
             } catch (err) {
-                showToast("Erro Firebase (" + (err.code || "permissão") + ")");
+                console.error("Erro ao excluir item:", err);
+                showToast("Erro ao excluir (" + (err.code || "verifique suas Regras no Firebase") + ")");
             }
         };
 
         window.resetDefaultProducts = async function() {
             if (!isOwnerAuthenticated()) return;
-            showToast("Sincronizando catálogo padrão...");
+            showToast("Publicando catálogo padrão na nuvem...");
             try {
                 if (db) {
-                    for (let i = 0; i < defaultProducts.length; i++) {
-                        const item = defaultProducts[i];
+                    for (const item of defaultProducts) {
                         await setDoc(doc(db, 'products', item.id), {
                             ...item,
-                            createdAt: Date.now() - (i * 1000)
+                            createdAt: Date.now()
                         }, { merge: true });
                     }
                 } else {
@@ -1869,37 +1817,43 @@
                 }
                 showToast("Catálogo padrão sincronizado!");
             } catch (err) {
-                showToast("Erro Firebase (" + (err.code || "permissão") + ")");
+                showToast("Erro ao publicar catálogo (" + (err.code || "permissão") + ")");
             }
         };
 
         function renderAdminList() {
-            const categoryNames = {
+            const list = document.getElementById('admin-product-list');
+            if (!list) return;
+
+            const catNames = {
                 celulares: 'Celulares',
-                consoles: 'Games & Consoles',
+                consoles: 'Games',
                 acessorios: 'Acessórios',
                 informatica: 'Informática',
                 veicular: 'Veicular',
                 'caixas-som': 'Caixas de Som',
-                '3d': 'Impressão 3D'
+                '3d': '3D'
             };
-            const list = document.getElementById('admin-product-list');
+
             list.innerHTML = products.map(p => {
-                const itemCats = Array.isArray(p.categories) && p.categories.length > 0
+                const catsArr = Array.isArray(p.categories) && p.categories.length > 0
                     ? p.categories
                     : (p.category ? [p.category] : []);
-                const catsLabel = itemCats.map(c => categoryNames[c] || c).join(' • ');
+                const catsLabel = catsArr.map(c => catNames[c] || c).join(' • ');
 
                 return `
                 <div class="bg-zinc-950 border border-zinc-800 p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/18181b/f97316?text=Foto'" class="w-12 h-12 rounded-lg object-cover bg-zinc-800 shrink-0">
+                        <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover bg-zinc-900 shrink-0" onerror="this.src='https://placehold.co/100x100/18181b/f97316?text=Item'">
                         <div class="min-w-0">
                             <p class="text-sm font-bold text-white truncate">${p.title}</p>
                             <p class="text-[11px] text-orange-400 truncate">${catsLabel}</p>
-                            <div class="flex items-center gap-1.5 mt-1">
+                            <div class="flex items-center gap-1.5 mt-1.5">
                                 <span class="text-xs text-zinc-400">R$</span>
-                                <input type="number" step="0.01" value="${Number(p.price).toFixed(2)}" onchange="updateProductPrice('${p.id}', this.value)" class="w-24 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-lime-400 font-bold focus:border-orange-500 focus:outline-none">
+                                <input type="number" step="0.01" id="price-input-${p.id}" value="${Number(p.price).toFixed(2)}" onkeydown="if(event.key==='Enter'){updateProductPrice('${p.id}', this.value)}" class="w-24 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-lime-400 font-bold focus:border-orange-500 focus:outline-none">
+                                <button type="button" onclick="updateProductPrice('${p.id}', document.getElementById('price-input-${p.id}').value)" class="bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold px-2.5 py-1 rounded-lg text-[11px] transition">
+                                    Salvar
+                                </button>
                             </div>
                         </div>
                     </div>
