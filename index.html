@@ -807,8 +807,476 @@
         import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ==========================================
-        // CONFIGURAÇÃO DO WHATSAPP E UID DO PROPRIETÁRIO
-// ... existing code ... -->
+        // CONFIGURAÇÃO DO WHATSAPP E FIREBASE
+        // ==========================================
+        const WHATSAPP_NUMBER = "5541997101825";
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "AIzaSyDummyKeyForPreview",
+                authDomain: "carrara-cell.firebaseapp.com",
+                projectId: "carrara-cell",
+                storageBucket: "carrara-cell.appspot.com",
+                messagingSenderId: "000000000000",
+                appId: "1:000000000000:web:000000000000"
+            };
+
+        let app = null;
+        let auth = null;
+        let db = null;
+
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        } catch (e) {
+            console.warn("Firebase inicializando em modo local:", e);
+        }
+
+        // ==========================================
+        // ESTADO DA APLICAÇÃO
+        // ==========================================
+        const defaultProducts = [
+            {
+                id: 'prod_1',
+                category: 'celulares',
+                categories: ['celulares'],
+                title: 'iPhone 13 128GB Seminovo',
+                description: 'Aparelho revisado, saúde da bateria acima de 88%, garantia de 90 dias pela loja.',
+                price: 2890.00,
+                badge: 'Seminovo Premium',
+                image: 'https://placehold.co/500x360/18181b/f97316?text=iPhone+13+128GB'
+            },
+            {
+                id: 'prod_2',
+                category: 'consoles',
+                categories: ['consoles'],
+                title: 'Controle DualSense PS5 Original',
+                description: 'Controle sem fio PlayStation 5 lacrado com garantia.',
+                price: 389.90,
+                badge: 'Novo',
+                image: 'https://placehold.co/500x360/18181b/a3e635?text=DualSense+PS5'
+            },
+            {
+                id: 'prod_3',
+                category: 'acessorios',
+                categories: ['acessorios'],
+                title: 'Carregador Turbo 35W USB-C + Cabo',
+                description: 'Carregamento rápido seguro para iPhone, Samsung e Motorola.',
+                price: 89.90,
+                badge: 'Mais Vendido',
+                image: 'https://placehold.co/500x360/18181b/f97316?text=Carregador+Turbo+35W'
+            },
+            {
+                id: 'prod_4',
+                category: 'informatica',
+                categories: ['informatica'],
+                title: 'SSD NVMe 512GB Alta Velocidade',
+                description: 'Deixe seu notebook ou PC até 10x mais rápido. Instalação opcional na loja.',
+                price: 249.00,
+                badge: 'Upgrade',
+                image: 'https://placehold.co/500x360/18181b/a3e635?text=SSD+NVMe+512GB'
+            },
+            {
+                id: 'prod_5',
+                category: 'veicular',
+                categories: ['veicular', 'acessorios'],
+                title: 'Suporte Veicular Magnético + Carregador',
+                description: 'Fixação firme no painel ou saída de ar com carregamento rápido.',
+                price: 69.90,
+                badge: 'Veicular',
+                image: 'https://placehold.co/500x360/18181b/f97316?text=Suporte+Veicular'
+            },
+            {
+                id: 'prod_6',
+                category: 'caixas-som',
+                categories: ['caixas-som'],
+                title: 'Caixa de Som Bluetooth Portátil',
+                description: 'Graves potentes, bateria de longa duração e resistência a respingos.',
+                price: 199.90,
+                badge: 'Som',
+                image: 'https://placehold.co/500x360/18181b/a3e635?text=Caixa+de+Som+BT'
+            },
+            {
+                id: 'prod_7',
+                category: '3d',
+                categories: ['3d', 'consoles'],
+                title: 'Suporte de Parede Controle + Headset 3D',
+                description: 'Impresso em PLA de alta resistência com acabamento premium.',
+                price: 45.00,
+                badge: 'Impressão 3D',
+                image: 'https://placehold.co/500x360/18181b/f97316?text=Suporte+Setup+3D'
+            }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('carraracell_products')) || [...defaultProducts];
+        let registeredClients = JSON.parse(localStorage.getItem('carraracell_clients')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('carraracell_session')) || null;
+        let cart = JSON.parse(localStorage.getItem('carraracell_cart')) || [];
+        let activeCategory = 'todos';
+
+        // ==========================================
+        // UTILITÁRIOS (TOAST, WHATSAPP, FORMATAÇÃO)
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        function formatBRL(val) {
+            return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function normalizePhone(str) {
+            return String(str || '').replace(/\D/g, '');
+        }
+
+        window.formatPhoneInput = function(input) {
+            let v = input.value.replace(/\D/g, '').slice(0, 11);
+            if (v.length > 6) {
+                input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+            } else if (v.length > 2) {
+                input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+            } else if (v.length > 0) {
+                input.value = `(${v}`;
+            }
+        };
+
+        function getClientPrefix() {
+            return currentUser && currentUser.name ? `*Cliente:* ${currentUser.name}\n` : '';
+        }
+
+        window.openDirectWhatsApp = function(text) {
+            const fullMsg = getClientPrefix() + text;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMsg)}`, '_blank', 'noopener,noreferrer');
+        };
+
+        // ==========================================
+        // CATÁLOGO E FILTROS
+        // ==========================================
+        window.filterCategory = function(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('active', 'bg-orange-500', 'text-zinc-950', 'font-bold');
+                    btn.classList.remove('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+                } else {
+                    btn.classList.remove('active', 'bg-orange-500', 'text-zinc-950', 'font-bold');
+                    btn.classList.add('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+                }
+            });
+            renderProducts();
+        };
+
+        window.renderProducts = function() {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+            const search = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+
+            const filtered = products.filter(p => {
+                const cats = Array.isArray(p.categories) && p.categories.length > 0
+                    ? p.categories
+                    : (p.category ? [p.category] : []);
+                const matchCat = activeCategory === 'todos' || cats.includes(activeCategory);
+                const matchSearch = !search ||
+                    (p.title || '').toLowerCase().includes(search) ||
+                    (p.description || '').toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-zinc-900/60 border border-zinc-800 rounded-2xl p-10 text-center space-y-3">
+                        <p class="text-zinc-300 font-bold">Nenhum produto encontrado nesta busca.</p>
+                        <button onclick="filterCategory('todos'); document.getElementById('search-input').value=''; renderProducts();" class="px-4 py-2 rounded-xl bg-orange-500 text-zinc-950 text-xs font-extrabold">
+                            Ver Todos os Produtos
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-zinc-900/90 border border-zinc-800 hover:border-orange-500/40 rounded-2xl overflow-hidden flex flex-col justify-between transition-all group shadow-lg">
+                    <div>
+                        <div class="relative aspect-[4/3] bg-zinc-950 overflow-hidden">
+                            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/500x360/18181b/f97316?text=Carrara+Cell'">
+                            ${p.badge ? `<span class="absolute top-3 left-3 bg-orange-500 text-zinc-950 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-lg shadow">${p.badge}</span>` : ''}
+                        </div>
+                        <div class="p-4 space-y-1.5">
+                            <h3 class="font-bold text-base text-white line-clamp-1">${p.title}</h3>
+                            <p class="text-xs text-zinc-400 line-clamp-2 min-h-[2rem]">${p.description || ''}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 pt-0 space-y-3">
+                        <div class="pt-2 border-t border-zinc-800/80 flex items-baseline justify-between">
+                            <span class="text-xs text-zinc-500">Valor</span>
+                            <span class="text-xl font-extrabold text-lime-400">${formatBRL(p.price)}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addToCart('${p.id}')" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-orange-500 text-zinc-200 hover:text-zinc-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Adicionar
+                            </button>
+                            <button onclick="buySingleWhatsApp('${p.id}')" class="py-2.5 px-3 rounded-xl bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        // ==========================================
+        // CARRINHO E FORMULÁRIOS WHATSAPP
+        // ==========================================
+        window.addToCart = function(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: prod.id, title: prod.title, price: Number(prod.price), image: prod.image, qty: 1 });
+            }
+            localStorage.setItem('carraracell_cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`"${prod.title}" adicionado ao pedido!`);
+        };
+
+        window.changeQty = function(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            localStorage.setItem('carraracell_cart', JSON.stringify(cart));
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            if (badge) badge.textContent = totalQty;
+            if (totalEl) totalEl.textContent = formatBRL(totalPrice);
+            if (!itemsContainer) return;
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="text-center py-12 space-y-2">
+                        <p class="text-sm font-bold text-zinc-300">Seu carrinho está vazio</p>
+                        <p class="text-xs text-zinc-500">Adicione produtos da vitrine para montar seu pedido.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center justify-between gap-3">
+                    <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover bg-zinc-950 shrink-0" onerror="this.src='https://placehold.co/100x100/18181b/f97316?text=Item'">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-white truncate">${item.title}</p>
+                        <p class="text-xs text-lime-400 font-bold mt-0.5">${formatBRL(item.price)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-zinc-950 border border-zinc-800 rounded-lg p-1">
+                        <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-zinc-400 hover:text-white font-bold">-</button>
+                        <span class="text-xs font-bold text-white px-1">${item.qty}</span>
+                        <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-zinc-400 hover:text-white font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.toggleCart = function() {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (!overlay || !drawer) return;
+            const isClosed = drawer.classList.contains('translate-x-full');
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        };
+
+        window.buySingleWhatsApp = function(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+            const msg = `Olá Carrara Cell! Tenho interesse no item:\n• *${prod.title}* (${formatBRL(prod.price)})\nEstá disponível?`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        window.checkoutWhatsApp = function() {
+            if (cart.length === 0) {
+                showToast("Adicione pelo menos um item ao pedido!");
+                return;
+            }
+            const lines = cart.map(i => `• ${i.qty}x ${i.title} - ${formatBRL(i.price * i.qty)}`).join('\n');
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const msg = `Olá Carrara Cell! Gostaria de finalizar meu pedido pelo site:\n\n${lines}\n\n*Total Estimado:* ${formatBRL(total)}`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        window.addQuickIssue = function(text) {
+            const field = document.getElementById('repair-issue');
+            if (!field) return;
+            field.value = field.value ? `${field.value}, ${text}` : text;
+        };
+
+        window.sendRepairWhatsApp = function() {
+            const type = document.getElementById('repair-device-type')?.value || '';
+            const model = document.getElementById('repair-model')?.value.trim() || '';
+            const issue = document.getElementById('repair-issue')?.value.trim() || '';
+
+            if (!model || !issue) {
+                showToast("Preencha o modelo e o defeito do aparelho.");
+                return;
+            }
+            const msg = `Olá Carrara Cell! Gostaria de um orçamento de assistência:\n• *Aparelho:* ${type}\n• *Modelo:* ${model}\n• *Defeito/Serviço:* ${issue}`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        window.send3DWhatsApp = function() {
+            const mat = document.getElementById('print3d-material')?.value || '';
+            const color = document.getElementById('print3d-color')?.value.trim() || 'A definir';
+            const desc = document.getElementById('print3d-desc')?.value.trim() || '';
+
+            if (!desc) {
+                showToast("Descreva o que deseja imprimir em 3D.");
+                return;
+            }
+            const msg = `Olá Carrara Cell! Quero cotar uma Impressão 3D:\n• *Material:* ${mat}\n• *Cor:* ${color}\n• *Projeto:* ${desc}`;
+            window.openDirectWhatsApp(msg);
+        };
+
+        // ==========================================
+        // MODAL DE LOGIN / CADASTRO (CLIENTES & PROPRIETÁRIO)
+        // ==========================================
+        window.openAuthModal = function() {
+            const modal = document.getElementById('auth-modal');
+            if (!modal) return;
+            updateAuthUI();
+            modal.classList.remove('hidden');
+        };
+
+        window.closeAuthModal = function() {
+            const modal = document.getElementById('auth-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.switchAuthTab = function(tab) {
+            const tabs = ['client-login', 'client-register', 'owner-login'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab-' + t);
+                const form = document.getElementById('form-' + t);
+                if (!btn || !form) return;
+                if (t === tab) {
+                    btn.classList.add('bg-orange-500', 'text-zinc-950');
+                    btn.classList.remove('text-zinc-400');
+                    form.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-orange-500', 'text-zinc-950');
+                    btn.classList.add('text-zinc-400');
+                    form.classList.add('hidden');
+                }
+            });
+        };
+
+        function updateClientsCounterUI() {
+            const count = registeredClients.length;
+            const c1 = document.getElementById('admin-clients-count');
+            const c2 = document.getElementById('admin-tab-count');
+            if (c1) c1.textContent = count;
+            if (c2) c2.textContent = count;
+        }
+
+        function updateCloudIndicator(connected, text) {
+            const dot = document.getElementById('cloud-dot');
+            const label = document.getElementById('cloud-text');
+            const adminBadge = document.getElementById('admin-cloud-badge');
+            if (dot) {
+                dot.className = connected
+                    ? 'w-2 h-2 rounded-full bg-lime-400'
+                    : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+            }
+            if (label) label.textContent = text;
+            if (adminBadge) {
+                adminBadge.textContent = text;
+                adminBadge.className = connected
+                    ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-lime-400/20 text-lime-400'
+                    : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400';
+            }
+        }
+
+        function initCloudSync() {
+            if (!db) {
+                updateCloudIndicator(false, 'Modo Local');
+                return;
+            }
+
+            if (auth) {
+                onAuthStateChanged(auth, (user) => {
+                    if (user && !user.isAnonymous && user.email) {
+                        currentUser = {
+                            name: "Proprietário Carrara Cell",
+                            contact: user.email,
+                            uid: user.uid,
+                            role: "owner"
+                        };
+                        localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
+                        updateAuthUI();
+                    }
+                });
+            }
+
+            try {
+                onSnapshot(collection(db, 'products'), (snapshot) => {
+                    updateCloudIndicator(true, 'Online • Tempo Real');
+                    if (!snapshot.empty) {
+                        const cloudItems = [];
+                        snapshot.forEach(d => cloudItems.push({ id: d.id, ...d.data() }));
+                        cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        products = cloudItems;
+                        localStorage.setItem('carraracell_products', JSON.stringify(products));
+                        renderProducts();
+                        if (isOwnerAuthenticated()) renderAdminList();
+                    }
+                }, (err) => {
+                    console.warn("Snapshot produtos:", err.code);
+                    updateCloudIndicator(false, 'Conectado (Local)');
+                });
+
+                onSnapshot(collection(db, 'clients'), (snapshot) => {
+                    const cloudClients = [];
+                    snapshot.forEach(d => cloudClients.push({ id: d.id, ...d.data() }));
+                    cloudClients.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    registeredClients = cloudClients;
+                    localStorage.setItem('carraracell_clients', JSON.stringify(registeredClients));
+                    updateClientsCounterUI();
+                    if (isOwnerAuthenticated()) renderAdminClientsList();
+                }, () => {});
+            } catch (e) {
+                updateCloudIndicator(false, 'Modo Local');
+            }
+        }
+
         window.registerClient = async function() {
             const name = document.getElementById('reg-client-name').value.trim();
             const contact = document.getElementById('reg-client-id').value.trim();
