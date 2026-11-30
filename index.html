@@ -110,14 +110,16 @@
                 </a>
 
                 <!-- Navegação Desktop -->
-                <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400">
+                <nav class="hidden md:flex items-center gap-4 text-sm font-medium text-zinc-400">
                     <a href="#assistencia" class="hover:text-orange-400 transition-colors">Assistência</a>
                     <a href="#catalogo" onclick="filterCategory('celulares')" class="hover:text-orange-400 transition-colors">Celulares</a>
-                    <a href="#catalogo" onclick="filterCategory('consoles')" class="hover:text-orange-400 transition-colors">Games & Consoles</a>
+                    <a href="#catalogo" onclick="filterCategory('consoles')" class="hover:text-orange-400 transition-colors">Games</a>
                     <a href="#catalogo" onclick="filterCategory('informatica')" class="hover:text-orange-400 transition-colors">Informática</a>
                     <a href="#catalogo" onclick="filterCategory('acessorios')" class="hover:text-orange-400 transition-colors">Acessórios</a>
+                    <a href="#catalogo" onclick="filterCategory('veicular')" class="hover:text-orange-400 transition-colors">Veicular</a>
+                    <a href="#catalogo" onclick="filterCategory('caixas-som')" class="hover:text-orange-400 transition-colors">Caixas de Som</a>
                     <a href="#impressao3d" class="hover:text-lime-400 transition-colors flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span> Impressão 3D
+                        <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span> 3D
                     </a>
                 </nav>
 
@@ -395,6 +397,12 @@
             </button>
             <button onclick="filterCategory('informatica')" data-cat="informatica" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
                 <i data-lucide="cpu" class="w-4 h-4 text-lime-400"></i> Informática & Peças
+            </button>
+            <button onclick="filterCategory('veicular')" data-cat="veicular" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
+                <i data-lucide="car" class="w-4 h-4 text-orange-400"></i> Veicular
+            </button>
+            <button onclick="filterCategory('caixas-som')" data-cat="caixas-som" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
+                <i data-lucide="speaker" class="w-4 h-4 text-lime-400"></i> Caixas de Som
             </button>
             <button onclick="filterCategory('3d')" data-cat="3d" class="cat-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition-all flex items-center gap-2">
                 <i data-lucide="box" class="w-4 h-4 text-lime-400"></i> Peças Impressão 3D
@@ -699,28 +707,51 @@
                         <h4 class="font-bold text-sm text-orange-400 flex items-center gap-2">
                             <i data-lucide="plus-circle" class="w-4 h-4"></i> Adicionar Novo Produto com Foto Real
                         </h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs text-zinc-400 mb-1">Sessão / Categoria</label>
-                                <select id="admin-category" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
-                                    <option value="celulares">Celulares Novos e Seminovos</option>
-                                    <option value="consoles">Games e Consoles</option>
-                                    <option value="acessorios">Acessórios para Celular</option>
-                                    <option value="informatica">Informática & Peças PC</option>
-                                    <option value="3d">Impressão 3D</option>
-                                </select>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-2">Sessões / Categorias (selecione uma ou mais para o item aparecer em várias abas)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2" id="admin-categories-group">
+                                <label class="cursor-pointer flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-orange-500/50 rounded-xl px-3 py-2 text-xs text-zinc-200 select-none">
+                                    <input type="checkbox" name="admin-cat-check" value="celulares" checked class="accent-orange-500 w-3.5 h-3.5 rounded">
+                                    <span>Celulares</span>
+                                </label>
+                                <label class="cursor-pointer flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-orange-500/50 rounded-xl px-3 py-2 text-xs text-zinc-200 select-none">
+                                    <input type="checkbox" name="admin-cat-check" value="consoles" class="accent-orange-500 w-3.5 h-3.5 rounded">
+                                    <span>Games & Consoles</span>
+                                </label>
+                                <label class="cursor-pointer flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-orange-500/50 rounded-xl px-3 py-2 text-xs text-zinc-200 select-none">
+                                    <input type="checkbox" name="admin-cat-check" value="acessorios" class="accent-orange-500 w-3.5 h-3.5 rounded">
+                                    <span>Acessórios</span>
+                                </label>
+                                <label class="cursor-pointer flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-orange-500/50 rounded-xl px-3 py-2 text-xs text-zinc-200 select-none">
+                                    <input type="checkbox" name="admin-cat-check" value="informatica" class="accent-orange-500 w-3.5 h-3.5 rounded">
+                                    <span>Informática</span>
+                                </label>
+                                <label class="cursor-pointer flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-orange-500/50 rounded-xl px-3 py-2 text-xs text-zinc-200 select-none">
+                                    <input type="checkbox" name="admin-cat-check" value="veicular" class="accent-orange-500 w-3.5 h-3.5 rounded">
+                                    <span>Veicular</span>
+                                </label>
+                                <label class="cursor-pointer flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-orange-500/50 rounded-xl px-3 py-2 text-xs text-zinc-200 select-none">
+                                    <input type="checkbox" name="admin-cat-check" value="caixas-som" class="accent-orange-500 w-3.5 h-3.5 rounded">
+                                    <span>Caixas de Som</span>
+                                </label>
+                                <label class="cursor-pointer flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-orange-500/50 rounded-xl px-3 py-2 text-xs text-zinc-200 select-none">
+                                    <input type="checkbox" name="admin-cat-check" value="3d" class="accent-orange-500 w-3.5 h-3.5 rounded">
+                                    <span>Impressão 3D</span>
+                                </label>
                             </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label class="block text-xs text-zinc-400 mb-1">Nome do Produto</label>
-                                <input type="text" id="admin-title" placeholder="Ex: iPhone 13 128GB Azul" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                                <input type="text" id="admin-title" placeholder="Ex: Carregador Veicular Turbo" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
                             </div>
                             <div>
                                 <label class="block text-xs text-zinc-400 mb-1">Valor (R$)</label>
-                                <input type="number" id="admin-price" step="0.01" placeholder="Ex: 2890.00" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                                <input type="number" id="admin-price" step="0.01" placeholder="Ex: 79.90" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
                             </div>
                             <div>
                                 <label class="block text-xs text-zinc-400 mb-1">Etiqueta (Opcional)</label>
-                                <input type="text" id="admin-badge" placeholder="Ex: Novo, Seminovo, Promoção" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
+                                <input type="text" id="admin-badge" placeholder="Ex: Novo, Promoção" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white">
                             </div>
                         </div>
                         <div>
@@ -931,6 +962,26 @@
                 price: 45.00,
                 badge: "Projeto Custom",
                 image: "https://placehold.co/500x360/18181b/f97316?text=Pecas+Tecnicas+3D"
+            },
+            {
+                id: "vei1",
+                category: "veicular",
+                categories: ["veicular", "acessorios"],
+                title: "Carregador Veicular Turbo 38W + Suporte Magnético",
+                description: "Carregamento rápido no carro com duas saídas USB-C/USB-A e fixação firme.",
+                price: 79.90,
+                badge: "Veicular & Acessórios",
+                image: "https://placehold.co/500x360/18181b/f97316?text=Kit+Veicular+Turbo"
+            },
+            {
+                id: "som1",
+                category: "caixas-som",
+                categories: ["caixas-som", "acessorios"],
+                title: "Caixa de Som Bluetooth Portátil À Prova D'Água",
+                description: "Graves reforçados, bateria para até 12 horas, entrada USB/Auxiliar e LED.",
+                price: 229.90,
+                badge: "Som Potente",
+                image: "https://placehold.co/500x360/18181b/a3e635?text=Caixa+de+Som+Bluetooth"
             }
         ];
 
@@ -1086,7 +1137,10 @@
             const search = document.getElementById('search-input').value.toLowerCase().trim();
 
             const filtered = products.filter(p => {
-                const matchCat = currentCategory === 'todos' || p.category === currentCategory;
+                const itemCats = Array.isArray(p.categories) && p.categories.length > 0
+                    ? p.categories
+                    : (p.category ? [p.category] : []);
+                const matchCat = currentCategory === 'todos' || itemCats.includes(currentCategory);
                 const matchSearch = p.title.toLowerCase().includes(search) || p.description.toLowerCase().includes(search);
                 return matchCat && matchSearch;
             });
@@ -1620,11 +1674,16 @@
 
         window.addNewProductWithPhoto = async function() {
             if (!isOwnerAuthenticated()) return;
-            const category = document.getElementById('admin-category').value;
+            const checkedCats = Array.from(document.querySelectorAll('input[name="admin-cat-check"]:checked')).map(cb => cb.value);
             const title = document.getElementById('admin-title').value.trim();
             const price = parseFloat(document.getElementById('admin-price').value);
             const badge = document.getElementById('admin-badge').value.trim();
             const description = document.getElementById('admin-desc').value.trim() || "Disponível na Carrara Cell.";
+
+            if (checkedCats.length === 0) {
+                showToast("Selecione pelo menos 1 categoria para o produto!");
+                return;
+            }
 
             if (!title || isNaN(price)) {
                 showToast("Preencha o nome e o preço do produto!");
@@ -1638,7 +1697,8 @@
             const newId = 'prod_' + Date.now();
             const newProd = {
                 id: newId,
-                category,
+                category: checkedCats[0],
+                categories: checkedCats,
                 title,
                 description,
                 price,
@@ -1772,13 +1832,29 @@
         };
 
         function renderAdminList() {
+            const categoryNames = {
+                celulares: 'Celulares',
+                consoles: 'Games & Consoles',
+                acessorios: 'Acessórios',
+                informatica: 'Informática',
+                veicular: 'Veicular',
+                'caixas-som': 'Caixas de Som',
+                '3d': 'Impressão 3D'
+            };
             const list = document.getElementById('admin-product-list');
-            list.innerHTML = products.map(p => `
+            list.innerHTML = products.map(p => {
+                const itemCats = Array.isArray(p.categories) && p.categories.length > 0
+                    ? p.categories
+                    : (p.category ? [p.category] : []);
+                const catsLabel = itemCats.map(c => categoryNames[c] || c).join(' • ');
+
+                return `
                 <div class="bg-zinc-950 border border-zinc-800 p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <img src="${p.image}" onerror="this.src='https://placehold.co/100x100/18181b/f97316?text=Foto'" class="w-12 h-12 rounded-lg object-cover bg-zinc-800 shrink-0">
                         <div class="min-w-0">
                             <p class="text-sm font-bold text-white truncate">${p.title}</p>
+                            <p class="text-[11px] text-orange-400 truncate">${catsLabel}</p>
                             <div class="flex items-center gap-1.5 mt-1">
                                 <span class="text-xs text-zinc-400">R$</span>
                                 <input type="number" step="0.01" value="${Number(p.price).toFixed(2)}" onchange="updateProductPrice('${p.id}', this.value)" class="w-24 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-lime-400 font-bold focus:border-orange-500 focus:outline-none">
@@ -1795,7 +1871,8 @@
                         </button>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
             lucide.createIcons();
         }
 
