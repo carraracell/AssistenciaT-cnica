@@ -631,19 +631,19 @@
 
                 <!-- Aba 3: Login Exclusivo do Proprietário -->
                 <div id="form-owner-login" class="space-y-3 hidden">
-                    <div class="bg-orange-500/10 border border-orange-500/30 p-3 rounded-xl text-xs text-orange-300">
-                        Área restrita ao proprietário da <strong>Carrara Cell</strong> para alterar preços, fotos e produtos em tempo real.
+                    <div class="bg-orange-500/10 border border-orange-500/30 p-3 rounded-xl text-xs text-orange-300 font-semibold text-center">
+                        Entrada somente a Carrara Cell
                     </div>
                     <div>
-                        <label class="block text-xs text-zinc-400 mb-1">Usuário do Proprietário</label>
-                        <input type="text" id="owner-user" placeholder="carrara" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-lime-400 focus:outline-none">
+                        <label class="block text-xs text-zinc-400 mb-1">E-mail do Proprietário</label>
+                        <input type="email" id="owner-user" placeholder="seuemail@exemplo.com" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-lime-400 focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs text-zinc-400 mb-1">Senha de Administrador</label>
                         <input type="password" id="owner-pass" placeholder="••••••" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-lime-400 focus:outline-none">
                     </div>
-                    <button onclick="loginOwner()" class="w-full bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">
-                        Acessar Painel do Proprietário
+                    <button type="button" id="btn-owner-login" onclick="loginOwner()" class="w-full bg-lime-400 hover:bg-lime-500 text-zinc-950 font-extrabold py-3 rounded-xl text-sm transition">
+                        Acessar Painel Blindado
                     </button>
                 </div>
             </div>
@@ -803,17 +803,13 @@
     <!-- Scripts da Aplicação + Sincronização em Tempo Real na Nuvem -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ==========================================
-        // CONFIGURAÇÃO DO WHATSAPP E CREDENCIAIS DO PROPRIETÁRIO
+        // CONFIGURAÇÃO DO WHATSAPP E UID DO PROPRIETÁRIO
         // ==========================================
         const WHATSAPP_NUMBER = "5541997101825";
-        const OWNER_CREDENTIALS = {
-            user: "carrara",
-            pass: "1251"
-        };
 
         // ==========================================
         // CATÁLOGO PADRÃO INICIAL
@@ -1089,24 +1085,32 @@
 
             startRealtimeListeners();
 
-            try {
-                await signInAnonymously(auth);
-                onAuthStateChanged(auth, (user) => {
-                    if (user) {
-                        if (statusDot) {
-                            statusDot.classList.remove('bg-amber-400', 'animate-pulse');
-                            statusDot.classList.add('bg-lime-400');
-                        }
-                        if (statusText) statusText.textContent = "Catálogo Atualizado";
-                        if (adminBadge) {
-                            adminBadge.textContent = "Conectado ao Vivo";
-                            adminBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-lime-400/20 text-lime-400";
-                        }
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    if (statusDot) {
+                        statusDot.classList.remove('bg-amber-400', 'animate-pulse');
+                        statusDot.classList.add('bg-lime-400');
                     }
-                });
-            } catch (error) {
-                if (statusText) statusText.textContent = "Conectado";
-            }
+                    if (statusText) statusText.textContent = "Catálogo Atualizado";
+                    if (adminBadge) {
+                        adminBadge.textContent = user.isAnonymous ? "Conectado (Visitante)" : "Proprietário Autenticado";
+                        adminBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-lime-400/20 text-lime-400";
+                    }
+                    // Se o usuário já estava logado com e-mail/senha no Firebase, mantém sessão de proprietário ativa
+                    if (!user.isAnonymous && user.email) {
+                        currentUser = {
+                            name: "Proprietário Carrara Cell",
+                            contact: user.email,
+                            uid: user.uid,
+                            role: "owner"
+                        };
+                        localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
+                        updateAuthUI();
+                    }
+                } else {
+                    signInAnonymously(auth).catch(() => {});
+                }
+            });
         }
 
         // ==========================================
@@ -1358,8 +1362,24 @@
         // ==========================================
         // SISTEMA DE LOGIN INDIVIDUAL (CLIENTES & PROPRIETÁRIO)
         // ==========================================
+        window.formatPhoneInput = function(input) {
+            let digits = input.value.replace(/\D/g, '').slice(0, 11);
+            if (digits.length > 7) {
+                input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+            } else if (digits.length > 2) {
+                input.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+            } else if (digits.length > 0) {
+                input.value = `(${digits}`;
+            }
+        };
+
+        function normalizePhone(raw) {
+            return (raw || '').replace(/\D/g, '');
+        }
+
         window.openAuthModal = function() {
-            document.getElementById('auth-modal').classList.remove('hidden');
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
             updateAuthUI();
         };
 
@@ -1384,32 +1404,19 @@
             });
         };
 
-        window.formatPhoneInput = function(input) {
-            let digits = input.value.replace(/\D/g, '').slice(0, 11);
-            if (digits.length > 6) {
-                input.value = `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-            } else if (digits.length > 2) {
-                input.value = `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-            } else if (digits.length > 0) {
-                input.value = `(${digits}`;
-            } else {
-                input.value = '';
-            }
-        };
-
         window.registerClient = async function() {
             const name = document.getElementById('reg-client-name').value.trim();
-            const rawPhone = document.getElementById('reg-client-id').value.trim();
-            const phoneDigits = rawPhone.replace(/\D/g, '');
+            const contact = document.getElementById('reg-client-id').value.trim();
+            const phoneDigits = normalizePhone(contact);
             const pass = document.getElementById('reg-client-pass').value.trim();
 
             if (!name || phoneDigits.length < 10 || pass.length < 4) {
-                showToast("Preencha nome, celular com DDD e senha (mín. 4 dígitos).");
+                showToast("Preencha nome, celular válido com DDD e senha (mín. 4 dígitos).");
                 return;
             }
 
-            if (registeredClients.some(c => (c.contact || '').replace(/\D/g, '') === phoneDigits)) {
-                showToast("Este celular já possui cadastro! Faça login.");
+            if (registeredClients.some(c => normalizePhone(c.contact) === phoneDigits)) {
+                showToast("Este número já possui cadastro! Faça login.");
                 window.switchAuthTab('client-login');
                 return;
             }
@@ -1418,7 +1425,8 @@
             const newClient = {
                 id: clientId,
                 name,
-                contact: rawPhone,
+                contact,
+                phoneDigits,
                 pass,
                 role: 'client',
                 createdAt: Date.now()
@@ -1444,17 +1452,18 @@
         };
 
         window.loginClient = function() {
-            const phoneDigits = document.getElementById('login-client-id').value.replace(/\D/g, '');
+            const rawInput = document.getElementById('login-client-id').value.trim();
+            const phoneDigits = normalizePhone(rawInput);
             const pass = document.getElementById('login-client-pass').value.trim();
 
             if (phoneDigits.length < 10) {
-                showToast("Digite um número de celular válido com DDD!");
+                showToast("Digite seu número de celular com DDD!");
                 return;
             }
 
-            const found = registeredClients.find(c => (c.contact || '').replace(/\D/g, '') === phoneDigits && c.pass === pass);
+            const found = registeredClients.find(c => normalizePhone(c.contact) === phoneDigits && c.pass === pass);
             if (!found) {
-                showToast("Celular ou senha incorretos!");
+                showToast("Número de celular ou senha incorretos!");
                 return;
             }
 
@@ -1465,26 +1474,59 @@
             showToast(`Olá, ${found.name}!`);
         };
 
-        window.loginOwner = function() {
-            const user = document.getElementById('owner-user').value.trim().toLowerCase();
+        window.loginOwner = async function() {
+            const email = document.getElementById('owner-user').value.trim();
             const pass = document.getElementById('owner-pass').value.trim();
+            const btn = document.getElementById('btn-owner-login');
 
-            if (user === OWNER_CREDENTIALS.user && pass === OWNER_CREDENTIALS.pass) {
+            if (!email || !pass) {
+                showToast("Preencha o e-mail e a senha do proprietário!");
+                return;
+            }
+
+            if (!auth) {
+                showToast("Serviço de autenticação indisponível.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Autenticando...";
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, pass);
+                const fbUser = userCredential.user;
                 currentUser = {
                     name: "Proprietário Carrara Cell",
-                    contact: "(41) 99710-1825",
+                    contact: fbUser.email,
+                    uid: fbUser.uid,
                     role: "owner"
                 };
                 localStorage.setItem('carraracell_session', JSON.stringify(currentUser));
                 updateAuthUI();
                 window.closeAuthModal();
-                showToast("Modo Proprietário ativado!");
-            } else {
-                showToast("Credenciais de proprietário inválidas!");
+                showToast("Modo Proprietário autenticado com sucesso!");
+            } catch (err) {
+                console.error("Erro login proprietário:", err);
+                if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+                    showToast("E-mail ou senha incorretos no Firebase!");
+                } else if (err.code === 'auth/operation-not-allowed') {
+                    showToast("Ative 'E-mail/senha' no Authentication do Firebase!");
+                } else {
+                    showToast("Erro ao entrar (" + (err.code || "verifique os dados") + ")");
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Acessar Painel Blindado";
             }
         };
 
-        window.logoutUser = function() {
+        window.logoutUser = async function() {
+            if (currentUser && currentUser.role === 'owner' && auth) {
+                try {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                } catch (e) {}
+            }
             currentUser = null;
             localStorage.removeItem('carraracell_session');
             updateAuthUI();
