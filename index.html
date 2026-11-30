@@ -810,16 +810,14 @@
         // CONFIGURAÇÃO DO WHATSAPP E FIREBASE
         // ==========================================
         const WHATSAPP_NUMBER = "5541997101825";
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : {
-                apiKey: "AIzaSyDummyKeyForPreview",
-                authDomain: "carrara-cell.firebaseapp.com",
-                projectId: "carrara-cell",
-                storageBucket: "carrara-cell.appspot.com",
-                messagingSenderId: "000000000000",
-                appId: "1:000000000000:web:000000000000"
-            };
+        const firebaseConfig = {
+            apiKey: "AIzaSyBfaZVNKpIUqN04Wo_nwxh_2ygmcQ9cJIw",
+            authDomain: "carrara-cell.firebaseapp.com",
+            projectId: "carrara-cell",
+            storageBucket: "carrara-cell.firebasestorage.app",
+            messagingSenderId: "203494175702",
+            appId: "1:203494175702:web:46f29b61700fbeee34ea77"
+        };
 
         let app = null;
         let auth = null;
